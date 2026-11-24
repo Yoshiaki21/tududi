@@ -59,8 +59,11 @@ tududi-backup/
 # Temporary files
 tmp/
 *.bak
-!backend/tests/fixtures/legacy/*.sqlite3
 backend/emails/preview/
 
 # Local image build script (yoshiaki21)
 /build.sh
+
+# Matrix E2EE crypto store (yoshiaki21, MATRIX_STORE_DIR)
+/backend/db/matrix-store/
+/matrix-store/

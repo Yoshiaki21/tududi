@@ -5,12 +5,16 @@
 例: `yoshiaki21-20260601000001-description.js`
 - ASCII順で上流マイグレーションの後に実行される
 - 上流ファイルを直接修正する場合はファイル名を変更しない
+- v2 以降: 1.x 時代の独自マイグレーション 9 件は `backend/migrations/archive/` に移した（実行されない）。新しい DB はモデルから作られるので、**カラムを足すときはモデルとマイグレーションの両方に書く**。新規マイグレーションは従来どおり `backend/migrations/` に `yoshiaki21-` 付きで置く（新規 DB では適用済みとして記録され、既存 DB では実行される）
+- `archive/` の名前順で最後のファイルが、v2 の「最後の 1.x を通ったか」の判定に使われる（`scripts/db-prepare.js`）。今は `yoshiaki21-20261112000001-add-matrix-recovery-key.js`。新規 DB だけで運用するなら影響なし
 
 ## 実装上の共通ルール
 - `safeAddColumns` のテーブル名は**小文字**で渡す（`'tasks'`, `'projects'`, `'users'`）
 - 人工単価の優先順位: `project.unit_price ?? user.default_unit_price ?? 25000`
 - 8時間 = 1人工
-- Docker ベースイメージ: `node:24-trixie-slim`（Element 版 matrix-bot-sdk が Node >= 24 必須。本家は Node 22 のため、本家マージ時は Dockerfile / CI の Node バージョン行を 24 に保つ）
+- Docker ベースイメージ: `node:24-trixie-slim`（Element 版 matrix-bot-sdk が Node >= 24 と glibc を必須とする。本家は `node:22-alpine` のため、本家マージ時は Dockerfile を本家版から作り直し、`apt-get` / `gosu` / `groupadd`・`useradd` に置き換え、CI の Node バージョン行を 24 に保つ）
+- Matrix 暗号ストアの場所は `MATRIX_STORE_DIR`（Docker では `/app/matrix-store`、compose で `./matrix-store` をマウント）。未設定なら `backend/db/matrix-store`
+- v2 以降のテストには PostgreSQL が要る: `podman run -d --name tududi-pg-test -e POSTGRES_USER=tududi -e POSTGRES_PASSWORD=tududi -e POSTGRES_DB=tududi_test -p 127.0.0.1:55432:5432 postgres:16-alpine`、テスト用の node コンテナは `--network host -e DATABASE_URL=postgres://tududi:tududi@127.0.0.1:55432/tududi_test` で起動
 - Matrix SDK は `@vector-im/matrix-bot-sdk`（Element 版）。`@matrix-org/matrix-sdk-crypto-nodejs` は SDK と同じ範囲で直接依存にする（SDK の `RustSdkCryptoStoreType` は型だけで実行時 undefined のため、`StoreType` を crypto-nodejs から直接 require している）
 
 ## タスク状況
@@ -44,20 +48,17 @@
 | 25 | バックアップのエクスポート/インポートに独自データを含める | ✅完了 (2026-11-12) |
 | 26 | Node 24 化 ＋ Element 版 matrix-bot-sdk へ移行 | ✅完了 (2026-11-24) |
 | 27 | Matrix リカバリーキー欄とクロス署名 | ✅完了 (2026-11-24) |
-| 28 | 本家 v2 への移行（段階1: v1.15.1 取り込み） | 🔄本番反映待ち (2026-11-24, `merge-upstream-v1.15.1`) |
+| 28 | 本家 v2 への移行 | 🔄段階1 本番反映済み・段階2 マージ済み (2026-11-24, `merge-upstream-v2.1.3`)。段階3（新サーバーへ移行）待ち |
 
 ## 本家との同期状況
-- 取り込み済み: **v1.15.1** (`9905c3a6`, 最後の 1.x)。本家は 2026-11-24 時点で v2.1.3。v2 への移行手順は `tududi_tasks.md` のタスク28
+- 取り込み済み: **v1.15.1** (`9905c3a6`, 最後の 1.x) が `main-yoshiaki`。**v2.1.3** (`ac631537`) は `merge-upstream-v2.1.3` ブランチ。v2 への移行手順は `tududi_tasks.md` のタスク28
 - 本家のタグはローカルに `upstream/v1.15.1`, `upstream/v2.*` として取り込んである（remote は未登録。`git fetch https://github.com/chrisvel/tududi.git ...` で取得）
 - ローカルには Node が無い。検証は `podman run --rm -v "$PWD":/app:Z -v /dev/null:/app/.npmrc:ro -w /app docker.io/library/node:24-trixie-slim ...` で行う（リポジトリの `.npmrc` に個人用 `prefix` があり、そのままだと npm が止まるため空ファイルで隠す）
-- **本家 v2.0.0 で SQLite 廃止・PostgreSQL 専用** (e77dc529)。v2 へ進む前に別タスクで以下が必要:
-  - データ移行: 本家の JSON バックアップは独自カラム（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`）を含まない → エクスポート/インポートの拡張か独自移行スクリプトが必要
-  - Matrix crypto ストアの保存先が `DB_FILE` のディレクトリ依存（`backend/modules/matrix/matrixClient.js`）→ v2 では `DB_FILE` が無くなるので専用ボリューム/環境変数に変更
-  - v2 は 1.x マイグレーションを `migrations/archive` に移し、新規 DB はモデルから作成 → 独自マイグレーションの扱いを再設計
+- **本家 v2.0.0 で SQLite 廃止・PostgreSQL 専用** (e77dc529)。`merge-upstream-v2.1.3` で v2.1.3 を取り込み済み（本番はまだ v1.15.1 / SQLite）。移行は JSON バックアップ経由（タスク28 段階3）
 - 添付ファイル（プロジェクト/ノート）は v1.14.0 取り込みで**本家実装に移行済み**。独自実装は削除
 - 本家で作り直された画面（ノート、プロジェクト詳細/モーダル、通知設定）は「本家版＋独自機能を移植」の方針で維持する
-- バックアップ（`backend/services/userDataTransfer.js`）は独自データ（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, 添付 `title`）もエクスポート/インポートする（タスク25、変更箇所は `// yoshiaki21:` コメント）。**v2 へ移る際は v2 側の同ファイルにも同じ変更を入れてからインポートする**
-- Matrix 暗号ストア（`db/matrix-store/<userId>`）はバックアップに含まれない。インスタンス移行時は手でコピーすること（ストア無しで同じアクセストークンを使うとデバイス鍵が食い違い E2EE が壊れる）
+- バックアップ（`backend/services/userDataTransfer.js`）は独自データ（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, 添付 `title`）もエクスポート/インポートする（タスク25、変更箇所は `// yoshiaki21:` コメント）。v2.1.3 版にも同じ変更を入れ済み。本家マージ時は `// yoshiaki21:` の箇所が残っているか必ず確認する
+- Matrix 暗号ストア（1.x: `db/matrix-store/<userId>`、v2: `MATRIX_STORE_DIR/<userId>`）はバックアップに含まれない。インスタンス移行時は手でコピーすること（ストア無しで同じアクセストークンを使うとデバイス鍵が食い違い E2EE が壊れる）。インポートでユーザーの数値 ID が変わるので、フォルダ名を新しい ID にする
 
 ## Matrix E2EE クロス署名（未対応の警告について）
 

@@ -5,6 +5,7 @@ const moment = require('moment-timezone');
 const { Task, Tag, Project, sequelize } = require('../../models');
 const searchRepository = require('./repository');
 const scopeService = require('../../services/scopeService');
+const permissionsService = require('../../services/permissionsService');
 const { parseSearchParams, priorityToInt } = require('./validation');
 const { serializeTasks } = require('../tasks/core/serializers');
 const { UnauthorizedError } = require('../../shared/errors');
@@ -34,6 +35,9 @@ class SearchService {
                 startDate = startOfToday.clone().add(1, 'day');
                 endDate = startOfToday.clone().add(1, 'day').endOf('day');
                 break;
+            // this_week is the same rolling window as next_week, not a
+            // calendar week: start of today through the end of the seventh day.
+            case 'this_week':
             case 'next_week':
                 startDate = startOfToday.clone();
                 endDate = startOfToday.clone().add(7, 'days').endOf('day');
@@ -57,7 +61,7 @@ class SearchService {
      * Build task search conditions.
      */
     buildTaskConditions(
-        userId,
+        visibleWhere,
         params,
         dueDateCondition,
         deferDateCondition,
@@ -74,8 +78,10 @@ class SearchService {
             taskStatus,
         } = params;
 
-        const conditions = { user_id: userId };
-        const extraConditions = [];
+        const conditions = {};
+        // Everything the user can open: own tasks, tasks in shared projects
+        // and areas, and tasks assigned to them.
+        const extraConditions = [visibleWhere];
         if (scopeWhere) {
             extraConditions.push(scopeWhere);
         }
@@ -233,9 +239,7 @@ class SearchService {
             extraConditions.push({ project_id: null });
         }
 
-        if (extraConditions.length > 0) {
-            conditions[Op.and] = extraConditions;
-        }
+        conditions[Op.and] = extraConditions;
 
         return conditions;
     }
@@ -297,7 +301,7 @@ class SearchService {
         }
 
         const conditions = this.buildTaskConditions(
-            userId,
+            await permissionsService.ownershipOrPermissionWhere('task', userId),
             params,
             dueDateCondition,
             deferDateCondition,
@@ -363,13 +367,20 @@ class SearchService {
             }
         }
 
-        const conditions = { user_id: userId };
+        const conditions = {
+            [Op.and]: [
+                await permissionsService.ownershipOrPermissionWhere(
+                    'project',
+                    userId
+                ),
+            ],
+        };
         if (matchingIds) {
             conditions.id = { [Op.in]: matchingIds };
         }
         const scopeWhere = await scopeService.projectScopeWhere(scope);
         if (scopeWhere) {
-            conditions[Op.and] = [scopeWhere];
+            conditions[Op.and].push(scopeWhere);
         }
 
         if (searchQuery) {
@@ -415,12 +426,7 @@ class SearchService {
         if (extras.has('no_due_date')) {
             projectExtraConditions.push({ due_date_at: null });
         }
-        if (projectExtraConditions.length > 0) {
-            conditions[Op.and] = [
-                ...(conditions[Op.and] || []),
-                ...projectExtraConditions,
-            ];
-        }
+        conditions[Op.and].push(...projectExtraConditions);
 
         const requireTags = tagIds.length > 0 || extras.has('has_tags');
         const include = [];
@@ -470,10 +476,17 @@ class SearchService {
     async searchAreas(userId, params, scope = null) {
         const { searchQuery, hasPagination, limit, offset } = params;
 
-        const conditions = { user_id: userId };
         if (scope && scope.matchesNothing) {
             return { count: 0, results: [] };
         }
+        const conditions = {
+            [Op.and]: [
+                await permissionsService.ownershipOrPermissionWhere(
+                    'area',
+                    userId
+                ),
+            ],
+        };
         if (scope && scope.areaId !== null) {
             conditions.id = scope.areaId;
         }
@@ -533,13 +546,20 @@ class SearchService {
             }
         }
 
-        const conditions = { user_id: userId };
+        const conditions = {
+            [Op.and]: [
+                await permissionsService.ownershipOrPermissionWhere(
+                    'note',
+                    userId
+                ),
+            ],
+        };
         if (matchingIds) {
             conditions.id = { [Op.in]: matchingIds };
         }
         const scopeWhere = await scopeService.noteScopeWhere(scope);
         if (scopeWhere) {
-            conditions[Op.and] = [scopeWhere];
+            conditions[Op.and].push(scopeWhere);
         }
 
         if (searchQuery) {

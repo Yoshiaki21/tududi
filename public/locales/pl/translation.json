@@ -89,6 +89,7 @@
     "productivityAssistant": "Asystent produktywności",
     "assignedToMe": "Przypisane do mnie",
     "everyone": "Wszyscy",
+    "roadmap": "Plan działania",
     "goals": "Cele",
     "habits": "Nawyki",
     "templates": "Szablony",
@@ -1495,7 +1496,16 @@
     "historyDuration_other": "trwał {{count}} dnia",
     "reopen": "Otwórz ponownie",
     "reopened": "„{{name}}” znów jest w toku",
-    "loadError": "Nie udało się wczytać projektów"
+    "loadError": "Nie udało się wczytać projektów",
+    "unavailable": {
+      "noAccessTitle": "Nie masz dostępu do tego projektu",
+      "noAccessHint": "Poproś właściciela projektu, aby go Tobie udostępnił.",
+      "notFoundTitle": "Ten projekt nie istnieje lub został usunięty",
+      "notFoundHint": "Sprawdź link albo znajdź projekt na swojej liście.",
+      "failedTitle": "Nie udało się wczytać szczegółów projektu.",
+      "failedHint": "Sprawdź połączenie i odśwież stronę.",
+      "backToProjects": "Wróć do projektów"
+    }
   },
   "projectItem": {
     "edit": "Edytuj",
@@ -1604,7 +1614,22 @@
     "linkedNoteCreate": "Utwórz notatkę",
     "linkedNoteCreateFailed": "Nie udało się utworzyć notatki.",
     "backgroundImage": "Tło",
-    "noBackground": "Bez tła"
+    "noBackground": "Bez tła",
+    "overview": {
+      "search": "Szukaj w tytułach i treści...",
+      "allTags": "Wszystkie tagi",
+      "allProjects": "Wszystkie projekty",
+      "noProject": "Bez projektu",
+      "columnTitle": "Tytuł",
+      "columnPreview": "Podgląd",
+      "columnProject": "Projekt",
+      "columnTags": "Tagi",
+      "columnUpdated": "Zaktualizowano",
+      "columnCreated": "Utworzono",
+      "columns": "Kolumny",
+      "showMore": "Pokaż więcej",
+      "resizeColumn": "Zmień szerokość kolumny {{column}}. Alt i strzałka ją przesuwają."
+    }
   },
   "tags": {
     "loading": "Ładowanie tagów...",
@@ -2085,12 +2110,7 @@
     "mfaResetConfirm": "Wyłączyć weryfikację dwuetapową dla {{email}}? Rób to tylko wtedy, gdy masz pewność, że to ta osoba. Zostanie wylogowana wszędzie i dostanie o tym e-mail.",
     "mfaResetAction": "Zresetuj",
     "mfaResetDone": "Weryfikacja dwuetapowa została zresetowana. Ta osoba może zalogować się hasłem.",
-    "mfaResetFailed": "Nie udało się zresetować 2FA",
-    "sqliteNotice": {
-      "text": "Ta instancja przechowuje dane w SQLite. tududi 2.0 działa tylko z PostgreSQL, więc przed aktualizacją zrób kopię zapasową i zaimportuj ją do 2.0.",
-      "backup": "Zrób kopię teraz",
-      "guide": "Jak przenieść dane"
-    }
+    "mfaResetFailed": "Nie udało się zresetować 2FA"
   },
   "shares": {
     "shareProject": "Udostępnij projekt",
@@ -2130,7 +2150,16 @@
     "groupAlreadyShared": "już udostępniono",
     "groupHint": "Każdy członek dostaje zaproszenie, a osoby dodane do grupy później też są zapraszane.",
     "sharedWithGroups": "Udostępnione grupom",
-    "groupCounts": "{{accepted}} przyjętych, {{pending}} oczekujących"
+    "groupCounts": "{{accepted}} przyjętych, {{pending}} oczekujących",
+    "leave": {
+      "action": "Opuść",
+      "projectTitle": "Opuść projekt",
+      "areaTitle": "Opuść obszar",
+      "projectMessage": "Nie będziesz już widzieć \"{{name}}\" ani jego zadań, a twoje otwarte zadania przestaną być do ciebie przypisane. Osoba, która to udostępniła, zostanie powiadomiona.",
+      "areaMessage": "Nie będziesz już widzieć \"{{name}}\" ani udostępnionych w nim projektów, a twoje otwarte zadania przestaną być do ciebie przypisane. Osoba, która to udostępniła, zostanie powiadomiona.",
+      "left": "Opuszczono \"{{name}}\"",
+      "failed": "Nie udało się opuścić. Spróbuj ponownie."
+    }
   },
   "views": {
     "title": "Inteligentne Widoki",
@@ -2664,6 +2693,10 @@
     "perSeatNote": "(miejsca: {{seats}}, łącznie z Tobą)",
     "membersNeedTeam": "Pro jest dla jednej osoby. Plan Zespół pozwala dodawać członków, od 3 miejsc wzwyż.",
     "seatsFull": "Wszystkie miejsca w Twoim planie ({{seats}}) są zajęte. Przejdź na większy plan Zespół, aby dodać więcej osób.",
+    "seatsFullTitle": "Wszystkie miejsca są zajęte",
+    "seatsFullContact": "Wszystkie miejsca w Twoim planie ({{seats}}) są zajęte. Skontaktuj się z nami, aby dodać więcej osób.",
+    "seatsContactHint": "Napisz na {{email}}, a dodamy miejsca do Twojego planu.",
+    "contactUs": "Skontaktuj się z nami",
     "changePlan": "Zmień plan",
     "planChanged": "Twój plan został zmieniony."
   },
@@ -2734,6 +2767,8 @@
     "filterMembers": "Członkowie",
     "filterContacts": "Kontakty",
     "member": "Członek",
+    "owner": "Właściciel",
+    "admin": "Administrator",
     "memberNoSignIn": "Członek, nie może się jeszcze zalogować",
     "giveAccount": "Nadaj konto",
     "memberAdded": "Dodano członka",
@@ -2782,7 +2817,12 @@
     "removed": "Członek usunięty",
     "updated": "Członek zaktualizowany",
     "invitationSent": "Zaproszenie wysłane",
-    "failedToRemove": "Nie udało się usunąć członka"
+    "failedToRemove": "Nie udało się usunąć członka",
+    "openTasksCount": "Otwarte zadania przypisane do {{name}}: {{count}}",
+    "handTo": "Przekaż zadania osobie",
+    "handToYou": "{{name}} (ty)",
+    "leaveUnassigned": "Nikomu, zostaw bez przypisania",
+    "handToHint": "Ta osoba dostanie jedno powiadomienie z liczbą zadań. Ukończone zadania pozostają bez zmian."
   },
   "signInLink": {
     "action": "Link do logowania",
@@ -3437,5 +3477,25 @@
     "adminRequiredTitle": "Najpierw włącz weryfikację dwuetapową",
     "adminRequiredBody": "To konto widzi wszystkich klientów, więc panel administracyjny otwiera się dopiero po włączeniu weryfikacji dwuetapowej.",
     "adminRequiredAction": "Skonfiguruj"
+  },
+  "roadmap": {
+    "title": "Plan działania",
+    "range": "{{start}} do {{end}}",
+    "noDates": "Brak dat",
+    "projectDates": "{{range}} (daty projektu)",
+    "noArea": "Bez obszaru",
+    "toggle": "Pokaż lub ukryj: {{name}}",
+    "previousQuarter": "Poprzedni kwartał",
+    "nextQuarter": "Następny kwartał",
+    "thisQuarter": "Ten kwartał",
+    "expandAll": "Rozwiń wszystko",
+    "collapseAll": "Zwiń wszystko",
+    "loadError": "Nie udało się wczytać planu działania.",
+    "empty": "Nie ma jeszcze nic do pokazania. Paski powstają z dat rozpoczęcia i terminów zadań w Twoich projektach.",
+    "items": "Obszar / Projekt / Zadanie",
+    "goalsOutside": "Poza tym kwartałem: {{count}}",
+    "legendGoal": "Data docelowa",
+    "legendArea": "Podsumowanie obszaru",
+    "legendProject": "Podsumowanie projektu"
   }
 }

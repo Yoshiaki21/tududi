@@ -89,6 +89,7 @@
     "productivityAssistant": "مساعد الإنتاجية",
     "assignedToMe": "مخصص لي",
     "everyone": "الجميع",
+    "roadmap": "خارطة الطريق",
     "goals": "الأهداف",
     "habits": "العادات",
     "templates": "القوالب",
@@ -1499,7 +1500,16 @@
     "historyDuration_other": "استغرق {{count}} يوم",
     "reopen": "إعادة فتح",
     "reopened": "عاد \"{{name}}\" قيد التنفيذ",
-    "loadError": "فشل تحميل المشاريع"
+    "loadError": "فشل تحميل المشاريع",
+    "unavailable": {
+      "noAccessTitle": "ليس لديك صلاحية الوصول إلى هذا المشروع",
+      "noAccessHint": "اطلب من مالك المشروع مشاركته معك.",
+      "notFoundTitle": "هذا المشروع غير موجود أو تم حذفه",
+      "notFoundHint": "تحقق من الرابط، أو ابحث عن المشروع في قائمتك.",
+      "failedTitle": "تعذر تحميل تفاصيل المشروع.",
+      "failedHint": "تحقق من اتصالك وأعد تحميل الصفحة.",
+      "backToProjects": "العودة إلى المشاريع"
+    }
   },
   "projectItem": {
     "edit": "تعديل",
@@ -1608,7 +1618,22 @@
     "linkedNoteCreate": "إنشاء ملاحظة",
     "linkedNoteCreateFailed": "تعذّر إنشاء الملاحظة.",
     "backgroundImage": "الخلفية",
-    "noBackground": "بلا خلفية"
+    "noBackground": "بلا خلفية",
+    "overview": {
+      "search": "ابحث في العناوين والمحتوى...",
+      "allTags": "كل الوسوم",
+      "allProjects": "كل المشاريع",
+      "noProject": "بلا مشروع",
+      "columnTitle": "العنوان",
+      "columnPreview": "معاينة",
+      "columnProject": "المشروع",
+      "columnTags": "الوسوم",
+      "columnUpdated": "آخر تحديث",
+      "columnCreated": "تاريخ الإنشاء",
+      "columns": "الأعمدة",
+      "showMore": "عرض المزيد",
+      "resizeColumn": "غيّر عرض عمود {{column}}. اضغط Alt مع سهم لنقله."
+    }
   },
   "tags": {
     "loading": "جاري تحميل العلامات...",
@@ -2091,12 +2116,7 @@
     "mfaResetConfirm": "إيقاف المصادقة الثنائية لـ {{email}}؟ لا تفعل ذلك إلا إذا كنت متأكدًا أنه الشخص نفسه. سيتم تسجيل خروجه من كل مكان وسيصله بريد إلكتروني بذلك.",
     "mfaResetAction": "إعادة تعيين",
     "mfaResetDone": "تمت إعادة تعيين المصادقة الثنائية. يمكنه تسجيل الدخول بكلمة المرور.",
-    "mfaResetFailed": "تعذّرت إعادة تعيين 2FA",
-    "sqliteNotice": {
-      "text": "يحفظ هذا الخادم بياناته في SQLite. يعمل tududi 2.0 على PostgreSQL فقط، لذا أنشئ نسخة احتياطية قبل الترقية ثم استوردها في 2.0.",
-      "backup": "انسخ احتياطيًا الآن",
-      "guide": "طريقة النقل"
-    }
+    "mfaResetFailed": "تعذّرت إعادة تعيين 2FA"
   },
   "shares": {
     "shareProject": "مشاركة المشروع",
@@ -2136,7 +2156,16 @@
     "groupAlreadyShared": "تمت مشاركته بالفعل",
     "groupHint": "يتلقى كل عضو دعوة، ويُدعى أيضًا من يُضاف إلى المجموعة لاحقًا.",
     "sharedWithGroups": "تمت مشاركته مع مجموعات",
-    "groupCounts": "{{accepted}} مقبولة، {{pending}} معلقة"
+    "groupCounts": "{{accepted}} مقبولة، {{pending}} معلقة",
+    "leave": {
+      "action": "مغادرة",
+      "projectTitle": "مغادرة المشروع",
+      "areaTitle": "مغادرة المجال",
+      "projectMessage": "لن ترى \"{{name}}\" أو مهامه بعد الآن، ولن تبقى مهامك المفتوحة هناك مسندة إليك. سيتم إبلاغ الشخص الذي شاركه.",
+      "areaMessage": "لن ترى \"{{name}}\" أو المشاريع المشاركة معه بعد الآن، ولن تبقى مهامك المفتوحة هناك مسندة إليك. سيتم إبلاغ الشخص الذي شاركه.",
+      "left": "غادرت \"{{name}}\"",
+      "failed": "تعذّرت المغادرة. حاول مرة أخرى."
+    }
   },
   "views": {
     "title": "عرض ذكي",
@@ -2672,6 +2701,10 @@
     "perSeatNote": "({{seats}} مقاعد، بما فيها مقعدك)",
     "membersNeedTeam": "خطة Pro لشخص واحد. خطة الفريق تتيح لك إضافة أعضاء، بدءًا من 3 مقاعد.",
     "seatsFull": "جميع مقاعد خطتك ({{seats}}) مستخدمة. انتقل إلى خطة فريق أكبر لإضافة المزيد من الأشخاص.",
+    "seatsFullTitle": "كل المقاعد مشغولة",
+    "seatsFullContact": "جميع مقاعد خطتك ({{seats}}) مستخدمة. تواصل معنا لإضافة المزيد من الأشخاص.",
+    "seatsContactHint": "راسلنا على {{email}} وسنضيف مقاعد إلى خطتك.",
+    "contactUs": "تواصل معنا",
     "changePlan": "تغيير الخطة",
     "planChanged": "تم تغيير خطتك."
   },
@@ -2742,6 +2775,8 @@
     "filterMembers": "الأعضاء",
     "filterContacts": "جهات الاتصال",
     "member": "عضو",
+    "owner": "المالك",
+    "admin": "مسؤول",
     "memberNoSignIn": "عضو، لا يستطيع تسجيل الدخول بعد",
     "giveAccount": "منح حساب",
     "memberAdded": "تمت إضافة العضو",
@@ -2790,7 +2825,12 @@
     "removed": "تمت إزالة العضو",
     "updated": "تم تحديث العضو",
     "invitationSent": "تم إرسال الدعوة",
-    "failedToRemove": "تعذّرت إزالة العضو"
+    "failedToRemove": "تعذّرت إزالة العضو",
+    "openTasksCount": "المهام المفتوحة المسندة إلى {{name}}: {{count}}",
+    "handTo": "تسليم مهامه إلى",
+    "handToYou": "{{name}} (أنت)",
+    "leaveUnassigned": "لا أحد، اتركها بلا تعيين",
+    "handToHint": "سيصله إشعار واحد بعدد المهام. المهام المنجزة تبقى كما هي."
   },
   "signInLink": {
     "action": "رابط تسجيل الدخول",
@@ -3449,5 +3489,25 @@
     "adminRequiredTitle": "فعّل المصادقة الثنائية أولًا",
     "adminRequiredBody": "يمكن لهذا الحساب رؤية جميع العملاء، لذا لا تُفتح لوحة الإدارة إلا بعد تفعيل المصادقة الثنائية.",
     "adminRequiredAction": "إعدادها"
+  },
+  "roadmap": {
+    "title": "خارطة الطريق",
+    "range": "{{start}} إلى {{end}}",
+    "noDates": "لا توجد تواريخ بعد",
+    "projectDates": "{{range}} (تواريخ المشروع)",
+    "noArea": "بلا منطقة",
+    "toggle": "إظهار أو إخفاء {{name}}",
+    "previousQuarter": "الربع السابق",
+    "nextQuarter": "الربع التالي",
+    "thisQuarter": "هذا الربع",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "loadError": "تعذر تحميل خارطة الطريق.",
+    "empty": "لا يوجد ما يُعرض بعد. تأتي الأشرطة من تواريخ البدء والاستحقاق لمهام مشاريعك.",
+    "items": "المنطقة / المشروع / المهمة",
+    "goalsOutside": "خارج هذا الربع: {{count}}",
+    "legendGoal": "التاريخ المستهدف",
+    "legendArea": "ملخص المنطقة",
+    "legendProject": "ملخص المشروع"
   }
 }

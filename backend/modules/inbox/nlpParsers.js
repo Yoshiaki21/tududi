@@ -7,6 +7,17 @@
 
 const chrono = require('chrono-node');
 const moment = require('moment-timezone');
+const {
+    QUOTED_NAME,
+    QUOTED_NAME_NONEMPTY,
+    readTokenName,
+} = require('./quotedName');
+const {
+    dateParserFor,
+    dateLeadPatternFor,
+    isLocalizedDateNoise,
+    recurrenceRulesFor,
+} = require('./nlpLocales');
 
 const WEEKDAYS = {
     sunday: 0,
@@ -52,13 +63,15 @@ const WEEKDAY_PATTERN =
 
 // Replace #tags, +projects, @people, ~areas and URLs with spaces of equal
 // length so the date parsers never match inside them and indexes stay aligned.
+const TOKEN_PATTERN = new RegExp(
+    `https?:\\/\\/\\S+|(^|\\s)([#+@~](?:${QUOTED_NAME}|\\S+))`,
+    'g'
+);
 const maskTokens = (text) =>
-    text.replace(
-        /https?:\/\/\S+|(^|\s)([#+@~](?:"[^"]*"|\S+))/g,
-        (match, lead = '') =>
-            match.startsWith('http')
-                ? ' '.repeat(match.length)
-                : lead + ' '.repeat(match.length - lead.length)
+    text.replace(TOKEN_PATTERN, (match, lead = '') =>
+        match.startsWith('http')
+            ? ' '.repeat(match.length)
+            : lead + ' '.repeat(match.length - lead.length)
     );
 
 const todayInTimezone = (timezone) => moment.tz(timezone).format('YYYY-MM-DD');
@@ -210,9 +223,11 @@ const RECURRENCE_RULES = [
     },
 ];
 
-const parseRecurrence = (text, { timezone = 'UTC' } = {}) => {
+// The user's language is tried first, then English.
+const parseRecurrence = (text, { timezone = 'UTC', language = null } = {}) => {
     const masked = maskTokens(text);
-    for (const rule of RECURRENCE_RULES) {
+    const rules = [...recurrenceRulesFor(language), ...RECURRENCE_RULES];
+    for (const rule of rules) {
         const match = rule.pattern.exec(masked);
         if (!match) continue;
         const recurrence = rule.build(match);
@@ -228,24 +243,49 @@ const parseRecurrence = (text, { timezone = 'UTC' } = {}) => {
     return null;
 };
 
+const isDayResult = (result) =>
+    result.start.isCertain('day') || result.start.isCertain('weekday');
+
+const findDateResults = (masked, reference, language) => {
+    const options = { forwardDate: true };
+    const localized = dateParserFor(language);
+    if (localized) {
+        const results = localized
+            .parse(masked, reference, options)
+            .filter(
+                (result) =>
+                    isDayResult(result) &&
+                    !isLocalizedDateNoise(language, masked, result)
+            );
+        if (results.length > 0) {
+            return { results, leadPattern: dateLeadPatternFor(language) };
+        }
+    }
+    const results = chrono.casual
+        .parse(masked, reference, options)
+        .filter(
+            (result) =>
+                isDayResult(result) &&
+                !AMBIGUOUS_DATE_WORDS.has(result.text.trim().toLowerCase())
+        );
+    return { results, leadPattern: null };
+};
+
+// Dates are read in the user's language first, then in English.
 const parseDueDate = (
     text,
-    { referenceDate = new Date(), timezone = 'UTC' } = {}
+    { referenceDate = new Date(), timezone = 'UTC', language = null } = {}
 ) => {
     const masked = maskTokens(text);
     const reference = {
         instant: referenceDate,
         timezone: moment.tz(referenceDate, timezone).utcOffset(),
     };
-    const results = chrono.casual
-        .parse(masked, reference, { forwardDate: true })
-        .filter((result) => {
-            const start = result.start;
-            if (!start.isCertain('day') && !start.isCertain('weekday')) {
-                return false;
-            }
-            return !AMBIGUOUS_DATE_WORDS.has(result.text.trim().toLowerCase());
-        });
+    const { results, leadPattern } = findDateResults(
+        masked,
+        reference,
+        language
+    );
     if (results.length === 0) return null;
 
     const result = results[results.length - 1];
@@ -266,7 +306,7 @@ const parseDueDate = (
     // "until", "by" or "due" right before a cut phrase goes with it, so the
     // title does not end in "pay the bill until".
     const lead = removable
-        ? DATE_LEAD_PATTERN.exec(masked.slice(0, result.index))
+        ? (leadPattern || DATE_LEAD_PATTERN).exec(masked.slice(0, result.index))
         : null;
     const index = lead ? lead.index + lead[1].length : result.index;
 
@@ -281,10 +321,16 @@ const parseDueDate = (
 };
 
 // @Name or @"Full Name", only at the start of a word so emails never match.
+const PERSON_PATTERN = new RegExp(
+    `(^|\\s)@(?:(${QUOTED_NAME_NONEMPTY})|([^\\s"@]+))`,
+    'u'
+);
 const parsePersonRef = (text) => {
-    const match = /(^|\s)@(?:"([^"]+)"|([^\s"@]+))/u.exec(text);
+    const match = PERSON_PATTERN.exec(text);
     if (!match) return null;
-    const name = (match[2] || match[3] || '').replace(/[.,;:!?)]+$/, '').trim();
+    const name = (match[2] ? readTokenName(match[2]) : match[3] || '')
+        .replace(/[.,;:!?)]+$/, '')
+        .trim();
     if (!name) return null;
     const start = match.index + match[1].length;
     const raw = match[2] ? match[0].slice(match[1].length) : `@${name}`;
@@ -295,11 +341,14 @@ const parsePersonRef = (text) => {
 // ~word is only a reference once it names a real area, so the caller picks
 // the first one that does and the rest stay in the text.
 const parseAreaRefs = (text) => {
-    const pattern = /(^|\s)~(?:"([^"]+)"|([^\s"~]+))/gu;
+    const pattern = new RegExp(
+        `(^|\\s)~(?:(${QUOTED_NAME_NONEMPTY})|([^\\s"~]+))`,
+        'gu'
+    );
     const refs = [];
     let match;
     while ((match = pattern.exec(text)) !== null) {
-        let name = (match[2] || match[3] || '').trim();
+        let name = (match[2] ? readTokenName(match[2]) : match[3] || '').trim();
         // Trailing sentence punctuation is not part of an unquoted name
         if (!match[2]) {
             let end = name.length;

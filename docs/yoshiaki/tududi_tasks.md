@@ -40,7 +40,7 @@
 **進捗 (2026-11-24)**
 - 1〜3 済み: `merge-upstream-v1.15.1` に `d5a869a9` としてマージ。コンフリクトは出ず自動マージ。`// yoshiaki21:` の 7 か所はすべて残っている
 - 検証（Node 24）: lint エラー 0、tsc OK、backend 全スイート通過、frontend は既知の 3 件（MermaidDiagram / roleLabels / MarkdownRenderer.publicLinks）のみ失敗。試験イメージを空の DB で起動し、独自マイグレーション 9 件の適用、`Server running`、`/api/health` 200、バージョン `v1.15.1` を確認
-- 残り: 4（本番反映）と 5（エクスポート）
+- 4・5 済み: 本番を v1.15.1 に入れ替え、バックアップ `tududi-backup/tududi-backup-1.15.1-2026-11-24.json` を取得。独自項目（人工単価・Matrix 設定・リカバリーキー・作業時間）が入っていることを確認。**段階1 完了**
 
 ### 段階2: v2.1.3 を取り込む
 
@@ -63,6 +63,17 @@
   - lint、tsc、backend・frontend のテストを PostgreSQL 上で通す
   - `backup-roundtrip` で、v1.15.1 のエクスポートを v2 にインポートしても独自項目が残ることを確かめる（段階1で作ったファイルを fixture にする）
   - 試験コンテナが Node 24 と PostgreSQL で起動すること
+
+**進捗 (2026-11-24)**
+- 済み: `merge-upstream-v2.1.3` に v2.1.3 をマージ。上の項目はすべて対応した
+  - コンフリクト 9 件: CI・`config.js`・`backup-linked-records.test.js`・`package-lock.json` は本家版（lock は Matrix の依存を足して作り直し）、`upgrade-docker.yml` は削除、`package.json` は本家版に Matrix の依存2つを戻した、`projects/service.js`・`userDataTransfer.js` は両方を残した、Dockerfile は本家版から作り直した
+  - v1.15 にだけあった変更（SQLite 終了バナー、`/api/admin/database`、CHANGELOG、翻訳）がマージで残っていたので、v2 版に戻した。独自変更のあるファイルは、v2 との差が独自の追加分だけであることを確認
+- 検証（Node 24 ＋ PostgreSQL 16）
+  - lint エラー 0、tsc OK、backend 325 スイート 4543 件すべて通過、frontend は既知の 3 件（MermaidDiagram / roleLabels / MarkdownRenderer.publicLinks）のみ失敗
+  - 空の DB で `db-prepare` → スキーマ作成とベースライン記録 180 件
+  - 段階1のバックアップを空の v2 DB に取り込み: プロジェクト 15・タスク 108・ノート 25・添付 3（ファイルも実在）・作業時間 54 件 306h・Matrix 設定 7 項目・通知設定の matrix がすべて一致。リカバリーキーは本番の `TUDUDI_SESSION_SECRET` でないと復号できない（想定どおり）
+  - 試験イメージ: Node 24.22.3 で起動、`/api/health` 200、バージョン `v2.1.3`、Matrix のモジュール読み込み OK、暗号ストアが `/app/matrix-store/<userId>` に作られる
+- 未決: v2 の新しいノート一覧（表、`NotesOverview.tsx`）は独自の「プロジェクトに属さないノートだけ表示」を通らない
 
 ### 段階3: 新しいサーバーに v2 を立てて移す
 

@@ -89,6 +89,7 @@
     "productivityAssistant": "生産性アシスタント",
     "assignedToMe": "私に割り当てられた",
     "everyone": "全員",
+    "roadmap": "ロードマップ",
     "goals": "目標",
     "habits": "習慣",
     "templates": "テンプレート",
@@ -1207,7 +1208,16 @@
     "historyDuration_other": "{{count}} 日かかりました",
     "reopen": "再開",
     "reopened": "「{{name}}」を進行中に戻しました",
-    "loadError": "プロジェクトを読み込めませんでした"
+    "loadError": "プロジェクトを読み込めませんでした",
+    "unavailable": {
+      "noAccessTitle": "このプロジェクトへのアクセス権がありません",
+      "noAccessHint": "プロジェクトの所有者に共有を依頼してください。",
+      "notFoundTitle": "このプロジェクトは存在しないか、削除されました",
+      "notFoundHint": "リンクを確認するか、一覧からプロジェクトを探してください。",
+      "failedTitle": "プロジェクトの詳細を読み込めませんでした。",
+      "failedHint": "接続を確認して、ページを再読み込みしてください。",
+      "backToProjects": "プロジェクトに戻る"
+    }
   },
   "projectItem": {
     "edit": "編集",
@@ -1316,7 +1326,22 @@
     "linkedNoteCreate": "ノートを作成",
     "linkedNoteCreateFailed": "ノートを作成できませんでした。",
     "backgroundImage": "背景",
-    "noBackground": "背景なし"
+    "noBackground": "背景なし",
+    "overview": {
+      "search": "タイトルと本文を検索...",
+      "allTags": "すべてのタグ",
+      "allProjects": "すべてのプロジェクト",
+      "noProject": "プロジェクトなし",
+      "columnTitle": "タイトル",
+      "columnPreview": "プレビュー",
+      "columnProject": "プロジェクト",
+      "columnTags": "タグ",
+      "columnUpdated": "更新日",
+      "columnCreated": "作成日",
+      "columns": "列",
+      "showMore": "さらに表示",
+      "resizeColumn": "{{column}}列の幅を変更します。Altと矢印キーで列を移動します。"
+    }
   },
   "tags": {
     "loading": "タグを読み込み中...",
@@ -2077,12 +2102,7 @@
     "mfaResetConfirm": "{{email}} の2段階認証をオフにしますか？本人であることが確かな場合にのみ行ってください。すべてのデバイスからサインアウトされ、メールで通知されます。",
     "mfaResetAction": "リセット",
     "mfaResetDone": "2段階認証をリセットしました。パスワードでサインインできます。",
-    "mfaResetFailed": "2FA をリセットできませんでした",
-    "sqliteNotice": {
-      "text": "このインスタンスはデータを SQLite に保存しています。tududi 2.0 は PostgreSQL のみで動作するため、アップグレード前にバックアップを作成し、2.0 にインポートしてください。",
-      "backup": "今すぐバックアップ",
-      "guide": "移行方法"
-    }
+    "mfaResetFailed": "2FA をリセットできませんでした"
   },
   "shares": {
     "shareProject": "プロジェクトを共有",
@@ -2122,7 +2142,16 @@
     "groupAlreadyShared": "共有済み",
     "groupHint": "各メンバーに招待が届き、後からグループに追加された人も招待されます。",
     "sharedWithGroups": "グループと共有",
-    "groupCounts": "承諾 {{accepted}} 件、保留 {{pending}} 件"
+    "groupCounts": "承諾 {{accepted}} 件、保留 {{pending}} 件",
+    "leave": {
+      "action": "退出",
+      "projectTitle": "プロジェクトから退出",
+      "areaTitle": "エリアから退出",
+      "projectMessage": "「{{name}}」とそのタスクは表示されなくなり、そこにある未完了のタスクの担当も外れます。共有した人に通知されます。",
+      "areaMessage": "「{{name}}」と、一緒に共有されたプロジェクトは表示されなくなり、そこにある未完了のタスクの担当も外れます。共有した人に通知されます。",
+      "left": "「{{name}}」から退出しました",
+      "failed": "退出できませんでした。もう一度お試しください。"
+    }
   },
   "views": {
     "title": "スマートビュー",
@@ -2654,6 +2683,10 @@
     "perSeatNote": "（あなたを含めて {{seats}} 席）",
     "membersNeedTeam": "Pro は 1 人用です。チームプランならメンバーを追加できます（3 席から）。",
     "seatsFull": "プランの {{seats}} 席はすべて使用中です。さらに人を追加するには、大きいチームプランに変更してください。",
+    "seatsFullTitle": "すべての席が使用中です",
+    "seatsFullContact": "プランの {{seats}} 席はすべて使用中です。さらに人を追加するにはお問い合わせください。",
+    "seatsContactHint": "{{email}} までメールをいただければ、プランに席を追加します。",
+    "contactUs": "お問い合わせ",
     "changePlan": "プランを変更",
     "planChanged": "プランを変更しました。"
   },
@@ -2724,6 +2757,8 @@
     "filterMembers": "メンバー",
     "filterContacts": "連絡先",
     "member": "メンバー",
+    "owner": "オーナー",
+    "admin": "管理者",
     "memberNoSignIn": "メンバー（まだサインインできません）",
     "giveAccount": "アカウントを付与",
     "memberAdded": "メンバーを追加しました",
@@ -2772,7 +2807,12 @@
     "removed": "メンバーを削除しました",
     "updated": "メンバーを更新しました",
     "invitationSent": "招待を送信しました",
-    "failedToRemove": "メンバーを削除できませんでした"
+    "failedToRemove": "メンバーを削除できませんでした",
+    "openTasksCount": "{{name}} に割り当てられた未完了のタスク: {{count}}",
+    "handTo": "タスクの引き継ぎ先",
+    "handToYou": "{{name}}（あなた）",
+    "leaveUnassigned": "なし（未割り当てのままにする）",
+    "handToHint": "引き継ぎ先にはタスク数を記した通知が1件だけ届きます。完了したタスクはそのままです。"
   },
   "signInLink": {
     "action": "サインインリンク",
@@ -3422,5 +3462,25 @@
     "adminRequiredTitle": "先に2段階認証をオンにしてください",
     "adminRequiredBody": "このアカウントはすべての顧客を閲覧できるため、管理パネルは2段階認証がオンのときにのみ開きます。",
     "adminRequiredAction": "設定する"
+  },
+  "roadmap": {
+    "title": "ロードマップ",
+    "range": "{{start}}〜{{end}}",
+    "noDates": "日付はまだありません",
+    "projectDates": "{{range}}(プロジェクトの日付)",
+    "noArea": "エリアなし",
+    "toggle": "{{name}} を表示または非表示",
+    "previousQuarter": "前の四半期",
+    "nextQuarter": "次の四半期",
+    "thisQuarter": "今四半期",
+    "expandAll": "すべて展開",
+    "collapseAll": "すべて折りたたむ",
+    "loadError": "ロードマップを読み込めませんでした。",
+    "empty": "まだ表示するものがありません。バーはプロジェクト内のタスクの開始日と期限から作られます。",
+    "items": "エリア / プロジェクト / タスク",
+    "goalsOutside": "この四半期外: {{count}}",
+    "legendGoal": "目標日",
+    "legendArea": "エリアの概要",
+    "legendProject": "プロジェクトの概要"
   }
 }

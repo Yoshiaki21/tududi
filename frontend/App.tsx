@@ -60,6 +60,7 @@ import DailyBriefPage from './components/Insights/DailyBriefPage';
 import PeopleList from './components/People/PeopleList';
 import PersonDetails from './components/People/PersonDetails';
 import EveryoneDashboard from './components/Everyone/EveryoneDashboard';
+import Roadmap from './components/Roadmap/Roadmap';
 import GroupPage from './components/Groups/GroupPage';
 import Templates from './components/Templates/Templates';
 import { setCurrentUser as setUserInStorage } from './utils/userUtils';
@@ -624,6 +625,17 @@ const App: React.FC = () => {
                                             // settings, so reload them (#1776)
                                             invalidateProfileCache();
                                             fetchCurrentUser();
+                                            // The sidebar and Tags page load
+                                            // these once, so they would keep
+                                            // showing the pre-import lists
+                                            // (#2058)
+                                            const state = useStore.getState();
+                                            state.tagsStore.loadTags(true);
+                                            state.areasStore.loadAreas(true);
+                                            state.goalsStore.loadGoals(true);
+                                            state.peopleStore.loadPeople(true);
+                                            state.projectsStore.loadProjects();
+                                            state.notesStore.loadNotes();
                                         }}
                                     />
                                 }
@@ -637,6 +649,7 @@ const App: React.FC = () => {
                                 path="/everyone"
                                 element={<EveryoneDashboard />}
                             />
+                            <Route path="/roadmap" element={<Roadmap />} />
                             <Route
                                 path="/groups/:uid"
                                 element={<GroupPage />}

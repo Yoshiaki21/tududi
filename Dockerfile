@@ -6,12 +6,11 @@
 # Building them under QEMU for arm64 made the full npm install time out.
 FROM --platform=$BUILDPLATFORM node:24-trixie-slim AS builder
 
+# yoshiaki21: Element 版 matrix-bot-sdk が Node >= 24 と glibc を要求するため Debian
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3 \
     make \
     g++ \
-    libsqlite3-dev \
-    sqlite3 \
     bash \
     && rm -rf /var/lib/apt/lists/*
 
@@ -57,7 +56,6 @@ ENV APP_GID=1001
 # Install minimal runtime dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
     bash \
-    sqlite3 \
     dumb-init \
     gosu \
     wget \
@@ -110,7 +108,7 @@ RUN npm install --omit=dev --no-audit --no-fund && \
     -name ".github" \
     \) -exec rm -rf {} + 2>/dev/null || true; } && \
     cd /app/backend && \
-    node -e "require('sequelize'); require('sqlite3'); require('express')"
+    node -e "require('sequelize'); require('pg'); require('express')"
 
 # Copy frontend
 RUN rm -rf /app/backend/dist
@@ -120,18 +118,19 @@ COPY --from=builder --chown=app:app /app/public/manifest.json ./backend/dist/
 COPY --from=builder --chown=app:app /app/public/locales ./backend/dist/locales
 
 # Create necessary directories
-RUN mkdir -p /app/db /app/backend/certs /app/uploads /app/backups && \
-    chown -R app:app /app/db /app/backend/certs /app/uploads /app/backups
+RUN mkdir -p /app/backend/certs /app/uploads /app/backups /app/matrix-store && \
+    chown -R app:app /app/backend/certs /app/uploads /app/backups /app/matrix-store
 
-VOLUME ["/app/db"]
 VOLUME ["/app/uploads"]
 VOLUME ["/app/backups"]
+# yoshiaki21: Matrix E2EE の暗号ストア（消えるとデバイス鍵が失われる）
+VOLUME ["/app/matrix-store"]
 
 EXPOSE 3002
 
 ENV NODE_ENV=production \
-    DB_FILE="/app/db/production.sqlite3" \
     PORT=3002 \
+    MATRIX_STORE_DIR="/app/matrix-store" \
     TUDUDI_ALLOWED_ORIGINS="http://localhost:8080,http://localhost:3002,http://127.0.0.1:8080,http://127.0.0.1:3002" \
     TUDUDI_SESSION_SECRET="" \
     TUDUDI_USER_EMAIL="" \

@@ -15,42 +15,20 @@ const { StoreType } = require('@matrix-org/matrix-sdk-crypto-nodejs');
 // Resolve to backend root (modules/matrix → modules → backend)
 const BACKEND_ROOT = path.join(__dirname, '..', '..');
 
-// Use the same db/ directory as the SQLite database — this directory is a
-// Docker volume so the crypto store survives container recreation.
-function getStorageDir(userId) {
-    const dbDir = process.env.DB_FILE
-        ? path.dirname(path.resolve(BACKEND_ROOT, process.env.DB_FILE))
-        : path.join(BACKEND_ROOT, 'db');
-    return path.join(dbDir, 'matrix-store', String(userId));
+// yoshiaki21: v2 で DB_FILE（SQLite）が無くなったため、暗号ストアの場所は
+// MATRIX_STORE_DIR で指定する。Docker では /app/matrix-store（ボリューム）。
+// ストアが消えるとデバイス鍵が失われ E2EE が壊れるので、必ず永続化すること
+function getStoreBaseDir() {
+    return process.env.MATRIX_STORE_DIR
+        ? path.resolve(BACKEND_ROOT, process.env.MATRIX_STORE_DIR)
+        : path.join(BACKEND_ROOT, 'db', 'matrix-store');
 }
 
-// Migrate existing store from old data/matrix-store/ path to new db/matrix-store/ path.
-// Uses copy+delete instead of rename to handle cross-filesystem Docker volume boundaries.
-function migrateStoreIfNeeded(userId) {
-    const oldBase = path.join(
-        BACKEND_ROOT,
-        'data',
-        'matrix-store',
-        String(userId)
-    );
-    const newDir = getStorageDir(userId);
-    if (!fs.existsSync(oldBase) || fs.existsSync(newDir)) return;
-    try {
-        fs.mkdirSync(path.dirname(newDir), { recursive: true });
-        fs.cpSync(oldBase, newDir, { recursive: true });
-        fs.rmSync(oldBase, { recursive: true, force: true });
-        console.log(
-            `Matrix: migrated crypto store for user ${userId} to ${newDir}`
-        );
-    } catch (e) {
-        console.warn(
-            `Matrix: could not migrate old crypto store for user ${userId}: ${e.message}`
-        );
-    }
+function getStorageDir(userId) {
+    return path.join(getStoreBaseDir(), String(userId));
 }
 
 function createMatrixClient(homeserverUrl, accessToken, userId) {
-    migrateStoreIfNeeded(userId);
     const storageDir = getStorageDir(userId);
     if (!fs.existsSync(storageDir)) {
         fs.mkdirSync(storageDir, { recursive: true });

@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import UpgradeModal from './components/Billing/UpgradeModal';
 import TrialBanner from './components/Billing/TrialBanner';
-import SqliteNoticeBanner from './components/Admin/SqliteNoticeBanner';
 import { SidebarProvider } from './contexts/SidebarContext';
 import Navbar from './components/Navbar';
 import Breadcrumbs from './components/Shared/Breadcrumbs';
@@ -65,6 +64,10 @@ const Layout: React.FC<LayoutProps> = ({
     const isUpcomingView = location.pathname === '/upcoming';
     // Notes fill the content area edge to edge.
     const isNotesView = /^\/notes?(\/|$)/.test(location.pathname);
+    // Pages remount on a path change so an expanded task row never carries
+    // over. Notes stays mounted from one note to the next, so a pending
+    // autosave and the editor focus survive the switch (#2072).
+    const pageKey = isNotesView ? '/notes' : location.pathname;
     const [isSidebarOpen, setIsSidebarOpen] = useState(
         window.innerWidth >= 1024
     );
@@ -384,12 +387,22 @@ const Layout: React.FC<LayoutProps> = ({
     // forcing a fresh fetch on remount) must not swap out `{children}` -
     // doing so unmounts the routed page mid-fetch, which re-triggers its
     // mount effect and refetches again, looping forever (issue #1427).
+    // The same holds for a store's first load once the page is on screen:
+    // a page opened from a link mounts, then Layout or the page starts
+    // loading areas, and swapping the page out here made it fetch its data
+    // a second time (#2022). So the loader only ever covers a page that has
+    // not been shown yet.
+    const pageShown = useRef(false);
     const isLoading =
-        (isNotesLoading && !hasNotesLoaded) ||
-        (isAreasLoading && !hasAreasLoaded) ||
-        (isTasksLoading && !hasTasksLoaded) ||
-        (isProjectsLoading && !hasProjectsLoaded) ||
-        (isTagsLoading && !hasTagsLoaded);
+        !pageShown.current &&
+        ((isNotesLoading && !hasNotesLoaded) ||
+            (isAreasLoading && !hasAreasLoaded) ||
+            (isTasksLoading && !hasTasksLoaded) ||
+            (isProjectsLoading && !hasProjectsLoaded) ||
+            (isTagsLoading && !hasTagsLoaded));
+    useEffect(() => {
+        if (!isLoading) pageShown.current = true;
+    });
     const isError =
         isNotesError ||
         isAreasError ||
@@ -532,11 +545,8 @@ const Layout: React.FC<LayoutProps> = ({
                                 </div>
                             )}
                             <TrialBanner />
-                            <SqliteNoticeBanner
-                                isAdmin={currentUser?.is_admin === true}
-                            />
                             <Breadcrumbs />
-                            <TaskRowExpansionProvider key={location.pathname}>
+                            <TaskRowExpansionProvider key={pageKey}>
                                 {children}
                             </TaskRowExpansionProvider>
                         </div>

@@ -4,6 +4,7 @@
  */
 
 const nlp = require('compromise');
+const { quotedNameLength, readTokenName } = require('./quotedName');
 const { dueDateTimeToUTC } = require('../../utils/timezone-utils');
 const {
     parseDueDate,
@@ -79,38 +80,35 @@ const isActionVerb = (word) => {
  */
 const tokenizeText = (text) => {
     const MAX_TEXT_LENGTH = 10000;
+    const source = text.slice(0, MAX_TEXT_LENGTH);
     const tokens = [];
     let currentToken = '';
-    let inQuotes = false;
     let i = 0;
 
-    const textLength = Math.min(text.length, MAX_TEXT_LENGTH);
-
-    while (i < textLength) {
-        const char = text[i];
-
-        if (
+    while (i < source.length) {
+        const char = source[i];
+        const quoted =
             char === '"' &&
-            (i === 0 || text[i - 1] === '+' || text[i - 1] === '@')
-        ) {
-            // Start of a quoted string after + or @
-            inQuotes = true;
-            currentToken += char;
-        } else if (char === '"' && inQuotes) {
-            // End of quoted string
-            inQuotes = false;
-            currentToken += char;
-        } else if (char === ' ' && !inQuotes) {
+            (i === 0 || source[i - 1] === '+' || source[i - 1] === '@')
+                ? quotedNameLength(source, i)
+                : 0;
+
+        if (quoted) {
+            // A quoted string after + or @ stays one token, spaces and all
+            currentToken += source.slice(i, i + quoted);
+            i += quoted;
+        } else if (char === ' ') {
             // Space outside quotes - end current token
             if (currentToken) {
                 tokens.push(currentToken);
                 currentToken = '';
             }
+            i++;
         } else {
-            // Regular character
+            // Regular character, or a quote that never closes
             currentToken += char;
+            i++;
         }
-        i++;
     }
 
     // Add final token
@@ -203,15 +201,8 @@ const parseProjectRefs = (text) => {
             // Process all project references in this group
             for (let j = i; j < groupEnd; j++) {
                 if (tokens[j].startsWith('+')) {
-                    let projectName = tokens[j].substring(1);
-
-                    // Handle quoted project names
-                    if (
-                        projectName.startsWith('"') &&
-                        projectName.endsWith('"')
-                    ) {
-                        projectName = projectName.slice(1, -1);
-                    }
+                    // A quoted name loses its quotes and escapes
+                    const projectName = readTokenName(tokens[j].substring(1));
 
                     if (projectName && !matches.includes(projectName)) {
                         matches.push(projectName);
@@ -356,6 +347,7 @@ const generateSuggestion = (
 // Options:
 // - referenceDate: what "today" means for relative dates (defaults to now)
 // - timezone: the user's timezone
+// - language: the user's language, so dates and repeats are also read in it
 // - parseDates: false skips date and recurrence parsing
 // - personResolved: true when the @person matched someone, so it is cut
 //   from the title and counts as a task signal
@@ -365,6 +357,7 @@ const processInboxItem = (content, options = {}) => {
     const {
         referenceDate = new Date(),
         timezone = 'UTC',
+        language = null,
         parseDates = true,
         personResolved = false,
         areaName = null,
@@ -374,11 +367,11 @@ const processInboxItem = (content, options = {}) => {
     const projects = parseProjectRefs(content);
 
     const recurrence = parseDates
-        ? parseRecurrence(content, { timezone })
+        ? parseRecurrence(content, { timezone, language })
         : null;
     const dueDate =
         parseDates && !recurrence
-            ? parseDueDate(content, { referenceDate, timezone })
+            ? parseDueDate(content, { referenceDate, timezone, language })
             : null;
     const person = parsePersonRef(content);
     const area = areaName

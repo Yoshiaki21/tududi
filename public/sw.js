@@ -10,7 +10,22 @@ const SYNC_QUEUE = 'tududi-sync-queue';
 // hand callers a stale/synthetic result instead of a real one.
 // Push subscriptions belong to the device and session at the time they are
 // made; replaying one later could tie the device to the wrong account.
-const NO_QUEUE_PATHS = ['/api/inbox/analyze-text', '/api/push/'];
+// Signing in only means something right now, and its body carries a
+// password or a one-time code: it must not sit in IndexedDB, and a queued
+// "202" would look like a sign-in that worked.
+const NO_QUEUE_PATHS = [
+    '/api/inbox/analyze-text',
+    '/api/push/',
+    '/api/login',
+    '/api/register',
+    '/api/forgot-password',
+    '/api/reset-password',
+    '/api/resend-verification',
+    '/api/sign-in-link/',
+    '/api/oidc/',
+    '/api/profile/mfa',
+    '/api/auth/reverify',
+];
 
 // The development build registers this worker as /sw.js?push-only so push
 // notifications can be tried on the dev server. In that mode nothing is
@@ -159,7 +174,7 @@ async function handleApiGet(request) {
 
         // A 401 means the session expired or a different user is now active.
         // Clear cached data so the next user cannot see stale responses.
-        if (response.status === 401 || response.status === 403) {
+        if (response.status === 401) {
             clearUserData().then(() => {
                 self.clients.matchAll({ type: 'window' }).then((clients) =>
                     clients.forEach((client) =>
@@ -167,6 +182,18 @@ async function handleApiGet(request) {
                     )
                 );
             });
+            return response;
+        }
+
+        // A 403 only means this user cannot see this one resource (a
+        // restricted project, for example). Keep the rest of the cache and
+        // the offline queue, and drop just this response so it does not stay
+        // readable offline.
+        if (response.status === 403) {
+            await caches
+                .open(API_CACHE)
+                .then((cache) => cache.delete(request))
+                .catch(() => undefined);
             return response;
         }
 
@@ -320,7 +347,10 @@ async function replayQueuedRequests() {
                 headers,
                 body: entry.body || undefined,
             });
-            if (response.ok) {
+            // A 403 will not turn into a success on a later try (the user
+            // lost access to what the edit touches), so drop just this entry.
+            // Anything else that is not ok stays queued for the next sync.
+            if (response.ok || response.status === 403) {
                 const delTx = db.transaction(SYNC_QUEUE, 'readwrite');
                 delTx.objectStore(SYNC_QUEUE).delete(entry.id);
             }

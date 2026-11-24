@@ -88,6 +88,7 @@
     "productivityAssistant": "Productivity Assistant",
     "assignedToMe": "Assigned to me",
     "everyone": "Everyone",
+    "roadmap": "Roadmap",
     "people": "People",
     "goals": "Goals",
     "habits": "Habits",
@@ -1434,6 +1435,12 @@
     "tagsUpdated": "Tags updated successfully",
     "tagsUpdateError": "Failed to update tags",
     "recurrenceUpdated": "Recurrence updated successfully",
+    "recurringHistory": "History",
+    "recurringHistoryFailed": "Could not load the history.",
+    "recurringHistoryMore": "Show more",
+    "recurringHistorySummary": "{{completed}} completed, {{skipped}} skipped",
+    "occurrenceCompletedOn": "Completed {{date}}",
+    "occurrenceSkipped": "Occurrence skipped",
     "recurrenceUpdateError": "Failed to update recurrence",
     "dueDateUpdated": "Due date updated successfully",
     "dueDateUpdateError": "Failed to update due date",
@@ -1482,7 +1489,6 @@
     "estimateError": "Failed to update the estimate",
     "noGoal": "Assign to a goal",
     "skipOccurrence": "Skip this occurrence",
-    "occurrenceSkipped": "Occurrence skipped",
     "skipOccurrenceError": "Failed to skip occurrence",
     "startDate": "Start",
     "noStartDate": "No start date",
@@ -1584,7 +1590,16 @@
     "historyDuration_other": "took {{count}} days",
     "reopen": "Reopen",
     "reopened": "\"{{name}}\" is back in progress",
-    "loadError": "Failed to load projects"
+    "loadError": "Failed to load projects",
+    "unavailable": {
+      "noAccessTitle": "You don't have access to this project",
+      "noAccessHint": "Ask the project's owner to share it with you.",
+      "notFoundTitle": "This project doesn't exist or was deleted",
+      "notFoundHint": "Check the link, or find the project in your list.",
+      "failedTitle": "Failed to load project details.",
+      "failedHint": "Check your connection and reload the page.",
+      "backToProjects": "Back to Projects"
+    }
   },
   "projectStatus": {
     "not_started": "Not Started",
@@ -1714,12 +1729,24 @@
     "deleteNoteConfirm": "Are you sure you want to delete the note \"{{title}}\"?",
     "untitled": "Untitled Note",
     "openInNotes": "Open in Notes",
+    "overview": {
+      "search": "Search titles and content...",
+      "allTags": "All tags",
+      "allProjects": "All projects",
+      "noProject": "No project",
+      "columnTitle": "Title",
+      "columnPreview": "Preview",
+      "columnProject": "Project",
+      "columnTags": "Tags",
+      "columnUpdated": "Updated",
+      "columnCreated": "Created",
+      "columns": "Columns",
+      "showMore": "Show more",
+      "resizeColumn": "Resize the {{column}} column. Alt and an arrow key moves it."
+    },
     "sidebar": {
       "recent": "Recent",
-      "projects": "Projects",
-      "tags": "Tags",
-      "noProject": "No project",
-      "more": "{{count}} more"
+      "tags": "Tags"
     }
   },
   "tags": {
@@ -2529,12 +2556,7 @@
     "mfaResetConfirm": "Turn off two-factor sign-in for {{email}}? Only do this when you are sure it is them. They will be signed out everywhere and emailed about it.",
     "mfaResetAction": "Reset",
     "mfaResetDone": "Two-factor sign-in was reset. They can sign in with their password.",
-    "mfaResetFailed": "Could not reset 2FA",
-    "sqliteNotice": {
-      "text": "This instance keeps its data in SQLite. tududi 2.0 runs on PostgreSQL only, so take a backup before you upgrade and import it into 2.0.",
-      "backup": "Back up now",
-      "guide": "How to move"
-    }
+    "mfaResetFailed": "Could not reset 2FA"
   },
   "billing": {
     "title": "Plan & Billing",
@@ -2599,6 +2621,10 @@
     "perSeatNote": "({{seats}} seats, you included)",
     "membersNeedTeam": "Pro is for one person. A Team plan lets you add members, from 3 seats up.",
     "seatsFull": "All {{seats}} seats of your plan are in use. Move to a bigger Team plan to add more people.",
+    "seatsFullTitle": "Every seat is taken",
+    "seatsFullContact": "All {{seats}} seats of your plan are in use. Contact us to add more people.",
+    "seatsContactHint": "Email {{email}} and we will add seats to your plan.",
+    "contactUs": "Contact us",
     "changePlan": "Change plan",
     "planChanged": "Your plan was changed."
   },
@@ -2645,7 +2671,16 @@
     "groupAlreadyShared": "already shared",
     "groupHint": "Every member gets an invitation, and people added to the group later are invited too.",
     "sharedWithGroups": "Shared with groups",
-    "groupCounts": "{{accepted}} accepted, {{pending}} pending"
+    "groupCounts": "{{accepted}} accepted, {{pending}} pending",
+    "leave": {
+      "action": "Leave",
+      "projectTitle": "Leave project",
+      "areaTitle": "Leave area",
+      "projectMessage": "You will no longer see \"{{name}}\" or its tasks, and your open tasks there will be unassigned. The person who shared it will be told.",
+      "areaMessage": "You will no longer see \"{{name}}\" or the projects shared with it, and your open tasks there will be unassigned. The person who shared it will be told.",
+      "left": "You left \"{{name}}\"",
+      "failed": "Could not leave. Please try again."
+    }
   },
   "views": {
     "title": "Smart Views",
@@ -3053,6 +3088,8 @@
     "filterMembers": "Members",
     "filterContacts": "Contacts",
     "member": "Member",
+    "owner": "Owner",
+    "admin": "Admin",
     "memberNoSignIn": "Member, can't sign in yet",
     "giveAccount": "Give account",
     "memberAdded": "Member added",
@@ -3101,7 +3138,12 @@
     "removed": "Member removed",
     "updated": "Member updated",
     "invitationSent": "Invitation sent",
-    "failedToRemove": "Failed to remove member"
+    "failedToRemove": "Failed to remove member",
+    "openTasksCount": "Open tasks assigned to {{name}}: {{count}}",
+    "handTo": "Hand their tasks to",
+    "handToYou": "{{name}} (you)",
+    "leaveUnassigned": "Nobody, leave them unassigned",
+    "handToHint": "They get one notice with the number of tasks. Done tasks stay as they are."
   },
   "signInLink": {
     "action": "Sign-in link",
@@ -3824,5 +3866,25 @@
     "adminRequiredTitle": "Turn on two-factor sign-in first",
     "adminRequiredBody": "This account can see every customer, so the admin panel opens only once two-factor sign-in is on.",
     "adminRequiredAction": "Set it up"
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "range": "{{start}} to {{end}}",
+    "noDates": "No dates yet",
+    "projectDates": "{{range}} (project dates)",
+    "noArea": "No area",
+    "toggle": "Show or hide {{name}}",
+    "previousQuarter": "Previous quarter",
+    "nextQuarter": "Next quarter",
+    "thisQuarter": "This quarter",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "loadError": "Could not load the roadmap.",
+    "empty": "Nothing to show yet. Bars come from the start and due dates of tasks in your projects.",
+    "items": "Area / Project / Task",
+    "goalsOutside": "Outside this quarter: {{count}}",
+    "legendGoal": "Goal target date",
+    "legendArea": "Area summary",
+    "legendProject": "Project summary"
   }
 }

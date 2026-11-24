@@ -89,6 +89,7 @@
     "productivityAssistant": "생산성 도우미",
     "assignedToMe": "내게 할당됨",
     "everyone": "모두",
+    "roadmap": "로드맵",
     "goals": "목표",
     "habits": "습관",
     "templates": "템플릿",
@@ -1489,7 +1490,16 @@
     "historyDuration_other": "{{count}}일 걸림",
     "reopen": "다시 열기",
     "reopened": "\"{{name}}\"이(가) 다시 진행 중입니다",
-    "loadError": "프로젝트를 불러오지 못했습니다"
+    "loadError": "프로젝트를 불러오지 못했습니다",
+    "unavailable": {
+      "noAccessTitle": "이 프로젝트에 대한 접근 권한이 없습니다",
+      "noAccessHint": "프로젝트 소유자에게 공유를 요청하세요.",
+      "notFoundTitle": "이 프로젝트는 존재하지 않거나 삭제되었습니다",
+      "notFoundHint": "링크를 확인하거나 목록에서 프로젝트를 찾아보세요.",
+      "failedTitle": "프로젝트 세부 정보를 불러오지 못했습니다.",
+      "failedHint": "연결을 확인하고 페이지를 새로 고치세요.",
+      "backToProjects": "프로젝트로 돌아가기"
+    }
   },
   "projectItem": {
     "edit": "편집",
@@ -1598,7 +1608,22 @@
     "linkedNoteCreate": "노트 만들기",
     "linkedNoteCreateFailed": "노트를 만들 수 없습니다.",
     "backgroundImage": "배경",
-    "noBackground": "배경 없음"
+    "noBackground": "배경 없음",
+    "overview": {
+      "search": "제목과 내용 검색...",
+      "allTags": "모든 태그",
+      "allProjects": "모든 프로젝트",
+      "noProject": "프로젝트 없음",
+      "columnTitle": "제목",
+      "columnPreview": "미리보기",
+      "columnProject": "프로젝트",
+      "columnTags": "태그",
+      "columnUpdated": "수정일",
+      "columnCreated": "생성일",
+      "columns": "열",
+      "showMore": "더 보기",
+      "resizeColumn": "{{column}} 열의 너비를 조절합니다. Alt와 화살표 키로 열을 옮깁니다."
+    }
   },
   "tags": {
     "loading": "태그 로딩 중...",
@@ -2077,12 +2102,7 @@
     "mfaResetConfirm": "{{email}}의 2단계 인증을 끌까요? 본인이 확실할 때만 진행하세요. 모든 기기에서 로그아웃되고 이에 대한 이메일을 받게 됩니다.",
     "mfaResetAction": "재설정",
     "mfaResetDone": "2단계 인증이 재설정되었습니다. 이제 비밀번호로 로그인할 수 있습니다.",
-    "mfaResetFailed": "2FA를 재설정할 수 없습니다",
-    "sqliteNotice": {
-      "text": "이 인스턴스는 데이터를 SQLite에 저장합니다. tududi 2.0은 PostgreSQL에서만 동작하므로 업그레이드 전에 백업을 만들고 2.0에서 가져오세요.",
-      "backup": "지금 백업",
-      "guide": "이전 방법"
-    }
+    "mfaResetFailed": "2FA를 재설정할 수 없습니다"
   },
   "shares": {
     "shareProject": "프로젝트 공유",
@@ -2122,7 +2142,16 @@
     "groupAlreadyShared": "이미 공유됨",
     "groupHint": "모든 멤버가 초대를 받고, 나중에 그룹에 추가되는 사람도 초대됩니다.",
     "sharedWithGroups": "그룹과 공유됨",
-    "groupCounts": "수락 {{accepted}}개, 대기 {{pending}}개"
+    "groupCounts": "수락 {{accepted}}개, 대기 {{pending}}개",
+    "leave": {
+      "action": "나가기",
+      "projectTitle": "프로젝트 나가기",
+      "areaTitle": "영역 나가기",
+      "projectMessage": "\"{{name}}\"와(과) 그 작업이 더 이상 보이지 않으며, 그곳에서 진행 중인 작업의 담당도 해제됩니다. 공유한 사람에게 알림이 갑니다.",
+      "areaMessage": "\"{{name}}\"와(과) 함께 공유된 프로젝트가 더 이상 보이지 않으며, 그곳에서 진행 중인 작업의 담당도 해제됩니다. 공유한 사람에게 알림이 갑니다.",
+      "left": "\"{{name}}\"에서 나갔습니다",
+      "failed": "나가지 못했습니다. 다시 시도해 주세요."
+    }
   },
   "views": {
     "title": "스마트 뷰",
@@ -2654,6 +2683,10 @@
     "perSeatNote": "(나를 포함해 {{seats}}석)",
     "membersNeedTeam": "Pro는 1인용입니다. 팀 요금제에서는 3석부터 멤버를 추가할 수 있습니다.",
     "seatsFull": "요금제의 {{seats}}석이 모두 사용 중입니다. 더 많은 사람을 추가하려면 더 큰 팀 요금제로 바꾸세요.",
+    "seatsFullTitle": "모든 좌석이 사용 중입니다",
+    "seatsFullContact": "요금제의 {{seats}}석이 모두 사용 중입니다. 더 많은 사람을 추가하려면 문의해 주세요.",
+    "seatsContactHint": "{{email}}로 이메일을 보내 주시면 요금제에 좌석을 추가해 드립니다.",
+    "contactUs": "문의하기",
     "changePlan": "요금제 변경",
     "planChanged": "요금제가 변경되었습니다."
   },
@@ -2724,6 +2757,8 @@
     "filterMembers": "멤버",
     "filterContacts": "연락처",
     "member": "멤버",
+    "owner": "소유자",
+    "admin": "관리자",
     "memberNoSignIn": "멤버, 아직 로그인할 수 없음",
     "giveAccount": "계정 부여",
     "memberAdded": "멤버를 추가했습니다",
@@ -2772,7 +2807,12 @@
     "removed": "멤버를 삭제했습니다",
     "updated": "멤버를 업데이트했습니다",
     "invitationSent": "초대를 보냈습니다",
-    "failedToRemove": "멤버를 삭제하지 못했습니다"
+    "failedToRemove": "멤버를 삭제하지 못했습니다",
+    "openTasksCount": "{{name}}에게 할당된 열린 작업: {{count}}",
+    "handTo": "작업을 넘겨받을 사람",
+    "handToYou": "{{name}} (나)",
+    "leaveUnassigned": "없음, 할당하지 않은 채로 두기",
+    "handToHint": "작업 수가 담긴 알림이 한 번만 전송됩니다. 완료된 작업은 그대로 유지됩니다."
   },
   "signInLink": {
     "action": "로그인 링크",
@@ -3421,5 +3461,25 @@
     "adminRequiredTitle": "먼저 2단계 인증을 켜세요",
     "adminRequiredBody": "이 계정은 모든 고객을 볼 수 있으므로, 관리자 패널은 2단계 인증을 켠 후에만 열립니다.",
     "adminRequiredAction": "설정하기"
+  },
+  "roadmap": {
+    "title": "로드맵",
+    "range": "{{start}}~{{end}}",
+    "noDates": "아직 날짜 없음",
+    "projectDates": "{{range}} (프로젝트 날짜)",
+    "noArea": "영역 없음",
+    "toggle": "{{name}} 표시 또는 숨기기",
+    "previousQuarter": "이전 분기",
+    "nextQuarter": "다음 분기",
+    "thisQuarter": "이번 분기",
+    "expandAll": "모두 펼치기",
+    "collapseAll": "모두 접기",
+    "loadError": "로드맵을 불러올 수 없습니다.",
+    "empty": "아직 표시할 내용이 없습니다. 막대는 프로젝트 작업의 시작일과 마감일로 만들어집니다.",
+    "items": "영역 / 프로젝트 / 작업",
+    "goalsOutside": "이번 분기 외: {{count}}",
+    "legendGoal": "목표 날짜",
+    "legendArea": "영역 요약",
+    "legendProject": "프로젝트 요약"
   }
 }

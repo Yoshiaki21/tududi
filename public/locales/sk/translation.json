@@ -87,6 +87,7 @@
         "productivityAssistant": "Asistent produktivity",
         "assignedToMe": "Priradené mne",
         "everyone": "Všetci",
+        "roadmap": "Plán",
         "people": "Ľudia",
         "goals": "Ciele",
         "habits": "Návyky",
@@ -1520,7 +1521,16 @@
         "historyDuration_other": "trval {{count}} dní",
         "reopen": "Znova otvoriť",
         "reopened": "„{{name}}“ je opäť v procese",
-        "loadError": "Nepodarilo sa načítať projekty"
+        "loadError": "Nepodarilo sa načítať projekty",
+        "unavailable": {
+            "noAccessTitle": "K tomuto projektu nemáte prístup",
+            "noAccessHint": "Požiadajte vlastníka projektu, aby ho s vami zdieľal.",
+            "notFoundTitle": "Tento projekt neexistuje alebo bol odstránený",
+            "notFoundHint": "Skontrolujte odkaz alebo nájdite projekt vo svojom zozname.",
+            "failedTitle": "Podrobnosti projektu sa nepodarilo načítať.",
+            "failedHint": "Skontrolujte pripojenie a znova načítajte stránku.",
+            "backToProjects": "Späť na projekty"
+        }
     },
     "projectStatus": {
         "not_started": "Nezačatý",
@@ -1631,7 +1641,22 @@
         },
         "deleteNote": "Odstrániť poznámku",
         "deleteNoteConfirm": "Naozaj chcete odstrániť poznámku „{{title}}“?",
-        "untitled": "Poznámka bez názvu"
+        "untitled": "Poznámka bez názvu",
+        "overview": {
+            "search": "Hľadať v názvoch a obsahu...",
+            "allTags": "Všetky štítky",
+            "allProjects": "Všetky projekty",
+            "noProject": "Bez projektu",
+            "columnTitle": "Názov",
+            "columnPreview": "Náhľad",
+            "columnProject": "Projekt",
+            "columnTags": "Štítky",
+            "columnUpdated": "Upravené",
+            "columnCreated": "Vytvorené",
+            "columns": "Stĺpce",
+            "showMore": "Zobraziť viac",
+            "resizeColumn": "Zmeňte šírku stĺpca {{column}}. Alt a šípka ho presúvajú."
+        }
     },
     "tags": {
         "addTag": "Pridať štítok",
@@ -2249,12 +2274,7 @@
         "mfaResetConfirm": "Vypnúť dvojfaktorové overenie pre {{email}}? Urobte to, iba ak ste si istí, že ide naozaj o túto osobu. Bude všade odhlásená a dostane o tom e-mail.",
         "mfaResetAction": "Obnoviť",
         "mfaResetDone": "Dvojfaktorové overenie bolo obnovené. Osoba sa môže prihlásiť heslom.",
-        "mfaResetFailed": "2FA sa nepodarilo obnoviť",
-        "sqliteNotice": {
-            "text": "Táto inštancia ukladá dáta do SQLite. tududi 2.0 beží iba na PostgreSQL, preto si pred aktualizáciou urobte zálohu a importujte ju do 2.0.",
-            "backup": "Zálohovať teraz",
-            "guide": "Ako prejsť"
-        }
+        "mfaResetFailed": "2FA sa nepodarilo obnoviť"
     },
     "billing": {
         "title": "Plán a fakturácia",
@@ -2315,6 +2335,10 @@
         "perSeatNote": "(miesta: {{seats}}, vrátane vás)",
         "membersNeedTeam": "Pro je pre jednu osobu. Plán Tím vám umožní pridávať členov, od 3 miest vyššie.",
         "seatsFull": "Všetky miesta vášho plánu ({{seats}}) sú obsadené. Prejdite na väčší plán Tím, aby ste mohli pridať ďalších ľudí.",
+        "seatsFullTitle": "Všetky miesta sú obsadené",
+        "seatsFullContact": "Všetky miesta vášho plánu ({{seats}}) sú obsadené. Kontaktujte nás, aby ste mohli pridať ďalších ľudí.",
+        "seatsContactHint": "Napíšte na {{email}} a pridáme miesta do vášho plánu.",
+        "contactUs": "Kontaktujte nás",
         "changePlan": "Zmeniť plán",
         "planChanged": "Váš plán bol zmenený."
     },
@@ -2361,7 +2385,16 @@
         "groupAlreadyShared": "už zdieľané",
         "groupHint": "Každý člen dostane pozvánku a pozvaní budú aj ľudia, ktorí sa do skupiny pridajú neskôr.",
         "sharedWithGroups": "Zdieľané so skupinami",
-        "groupCounts": "Prijaté: {{accepted}}, čaká sa: {{pending}}"
+        "groupCounts": "Prijaté: {{accepted}}, čaká sa: {{pending}}",
+        "leave": {
+            "action": "Opustiť",
+            "projectTitle": "Opustiť projekt",
+            "areaTitle": "Opustiť oblasť",
+            "projectMessage": "Už neuvidíte \"{{name}}\" ani jeho úlohy a vaše otvorené úlohy tam už nebudú priradené vám. Osoba, ktorá ho zdieľala, dostane upozornenie.",
+            "areaMessage": "Už neuvidíte \"{{name}}\" ani projekty zdieľané s ňou a vaše otvorené úlohy tam už nebudú priradené vám. Osoba, ktorá ju zdieľala, dostane upozornenie.",
+            "left": "Opustili ste \"{{name}}\"",
+            "failed": "Opustenie zlyhalo. Skúste to znova."
+        }
     },
     "views": {
         "title": "Inteligentné zobrazenia",
@@ -2732,6 +2765,8 @@
         "filterMembers": "Členovia",
         "filterContacts": "Kontakty",
         "member": "Člen",
+        "owner": "Vlastník",
+        "admin": "Správca",
         "memberNoSignIn": "Člen, zatiaľ sa nemôže prihlásiť",
         "giveAccount": "Vytvoriť účet",
         "memberAdded": "Člen bol pridaný",
@@ -2771,7 +2806,12 @@
         "nameRequiredWithoutEmail": "Ak nie je zadaný e-mail, zadajte meno",
         "failedToAdd": "Člena sa nepodarilo pridať",
         "seatNote": "Každý člen zaberá jedno miesto vášho plánu. Odstránením člena sa miesto uvoľní pre niekoho iného.",
-        "removeConfirm": "Odstrániť {{name}}? Jeho účet a všetko v ňom sa vymaže a túto akciu nie je možné vrátiť späť. V tududi Cloud sa jeho miesto uvoľní pre niekoho iného."
+        "removeConfirm": "Odstrániť {{name}}? Jeho účet a všetko v ňom sa vymaže a túto akciu nie je možné vrátiť späť. V tududi Cloud sa jeho miesto uvoľní pre niekoho iného.",
+        "openTasksCount": "Otvorené úlohy priradené {{name}}: {{count}}",
+        "handTo": "Odovzdať úlohy",
+        "handToYou": "{{name}} (vy)",
+        "leaveUnassigned": "Nikomu, nechať nepriradené",
+        "handToHint": "Dostane jedno upozornenie s počtom úloh. Dokončené úlohy zostanú tak, ako sú."
     },
     "signInLink": {
         "action": "Prihlasovací odkaz",
@@ -3452,5 +3492,25 @@
         "adminRequiredTitle": "Najprv zapnite dvojfaktorové overenie",
         "adminRequiredBody": "Tento účet vidí všetkých zákazníkov, preto sa panel správcu otvorí až po zapnutí dvojfaktorového overenia.",
         "adminRequiredAction": "Nastaviť"
+    },
+    "roadmap": {
+        "title": "Plán",
+        "range": "{{start}} až {{end}}",
+        "noDates": "Zatiaľ bez dátumov",
+        "projectDates": "{{range}} (dátumy projektu)",
+        "noArea": "Bez oblasti",
+        "toggle": "Zobraziť alebo skryť: {{name}}",
+        "previousQuarter": "Predchádzajúci štvrťrok",
+        "nextQuarter": "Nasledujúci štvrťrok",
+        "thisQuarter": "Tento štvrťrok",
+        "expandAll": "Rozbaliť všetko",
+        "collapseAll": "Zbaliť všetko",
+        "loadError": "Plán sa nepodarilo načítať.",
+        "empty": "Zatiaľ nie je čo zobraziť. Pruhy vychádzajú z dátumov začiatku a termínov úloh vo vašich projektoch.",
+        "items": "Oblasť / Projekt / Úloha",
+        "goalsOutside": "Mimo tohto štvrťroka: {{count}}",
+        "legendGoal": "Cieľový dátum",
+        "legendArea": "Súhrn oblasti",
+        "legendProject": "Súhrn projektu"
     }
 }

@@ -60,8 +60,7 @@ jobs:
         run: |
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             VERSION="${GITHUB_REF_NAME#v}"
-            # release/1.x only: 2.x owns :latest, a 1.x fix must not take it.
-            LATEST="false"
+            LATEST="true"
             RELEASE="true"
           elif [ "$INPUT_RELEASE" = "true" ]; then
             VERSION="$INPUT_TAG"
@@ -144,7 +143,7 @@ jobs:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
           docker run --rm --entrypoint sh "chrisvel/tududi@$DIGEST" -c \
-            "cd /app/backend && node -e \"require('sequelize'); require('sqlite3'); require('express')\""
+            "cd /app/backend && node -e \"require('sequelize'); require('pg'); require('express')\""
 
       - name: Export digest
         env:
@@ -270,8 +269,7 @@ jobs:
           if [ "$PRERELEASE" = "true" ]; then
             set -- "$@" --prerelease
           else
-            # release/1.x only: the 2.x release stays marked as latest.
-            set -- "$@" --latest=false
+            set -- "$@" --latest
           fi
           gh release "$ACTION" "$@"
           gh release view "$TAG" --json tagName,isPrerelease,url \

@@ -89,6 +89,7 @@
     "productivityAssistant": "Tuottavuusavustaja",
     "assignedToMe": "Mulle osoitettu",
     "everyone": "Kaikki",
+    "roadmap": "Tiekartta",
     "goals": "Tavoitteet",
     "habits": "Tavat",
     "templates": "Mallit",
@@ -1491,7 +1492,16 @@
     "historyDuration_other": "kesti {{count}} päivää",
     "reopen": "Avaa uudelleen",
     "reopened": "\"{{name}}\" on taas käynnissä",
-    "loadError": "Projektien lataus epäonnistui"
+    "loadError": "Projektien lataus epäonnistui",
+    "unavailable": {
+      "noAccessTitle": "Sinulla ei ole pääsyä tähän projektiin",
+      "noAccessHint": "Pyydä projektin omistajaa jakamaan se kanssasi.",
+      "notFoundTitle": "Tätä projektia ei ole olemassa tai se on poistettu",
+      "notFoundHint": "Tarkista linkki tai etsi projekti listastasi.",
+      "failedTitle": "Projektin tietojen lataus epäonnistui.",
+      "failedHint": "Tarkista yhteytesi ja lataa sivu uudelleen.",
+      "backToProjects": "Takaisin projekteihin"
+    }
   },
   "projectItem": {
     "edit": "Muokkaa",
@@ -1600,7 +1610,22 @@
     "linkedNoteCreate": "Luo muistiinpano",
     "linkedNoteCreateFailed": "Muistiinpanoa ei voitu luoda.",
     "backgroundImage": "Tausta",
-    "noBackground": "Ei taustaa"
+    "noBackground": "Ei taustaa",
+    "overview": {
+      "search": "Hae otsikoista ja sisällöstä...",
+      "allTags": "Kaikki tunnisteet",
+      "allProjects": "Kaikki projektit",
+      "noProject": "Ei projektia",
+      "columnTitle": "Otsikko",
+      "columnPreview": "Esikatselu",
+      "columnProject": "Projekti",
+      "columnTags": "Tunnisteet",
+      "columnUpdated": "Päivitetty",
+      "columnCreated": "Luotu",
+      "columns": "Sarakkeet",
+      "showMore": "Näytä lisää",
+      "resizeColumn": "Muuta sarakkeen {{column}} leveyttä. Alt ja nuolinäppäin siirtävät sitä."
+    }
   },
   "tags": {
     "loading": "Ladataan tageja...",
@@ -2079,12 +2104,7 @@
     "mfaResetConfirm": "Poistetaanko kaksivaiheinen tunnistautuminen käytöstä käyttäjältä {{email}}? Tee tämä vain, kun olet varma, että kyse on hänestä. Hänet kirjataan ulos kaikkialta, ja hän saa asiasta sähköpostin.",
     "mfaResetAction": "Nollaa",
     "mfaResetDone": "Kaksivaiheinen tunnistautuminen nollattiin. Käyttäjä voi kirjautua salasanallaan.",
-    "mfaResetFailed": "2FA:n nollaus epäonnistui",
-    "sqliteNotice": {
-      "text": "Tämä asennus tallentaa tietonsa SQLiteen. tududi 2.0 toimii vain PostgreSQL:llä, joten ota varmuuskopio ennen päivitystä ja tuo se 2.0:aan.",
-      "backup": "Varmuuskopioi nyt",
-      "guide": "Näin siirryt"
-    }
+    "mfaResetFailed": "2FA:n nollaus epäonnistui"
   },
   "shares": {
     "shareProject": "Jaa projekti",
@@ -2124,7 +2144,16 @@
     "groupAlreadyShared": "jo jaettu",
     "groupHint": "Jokainen jäsen saa kutsun, ja myöhemmin ryhmään lisättävät kutsutaan myös.",
     "sharedWithGroups": "Jaettu ryhmien kanssa",
-    "groupCounts": "{{accepted}} hyväksytty, {{pending}} odottaa"
+    "groupCounts": "{{accepted}} hyväksytty, {{pending}} odottaa",
+    "leave": {
+      "action": "Poistu",
+      "projectTitle": "Poistu projektista",
+      "areaTitle": "Poistu alueelta",
+      "projectMessage": "Et enää näe kohdetta \"{{name}}\" tai sen tehtäviä, ja avoimet tehtäväsi siellä eivät ole enää sinulle osoitettuja. Jakajalle ilmoitetaan.",
+      "areaMessage": "Et enää näe kohdetta \"{{name}}\" tai sen kanssa jaettuja projekteja, ja avoimet tehtäväsi siellä eivät ole enää sinulle osoitettuja. Jakajalle ilmoitetaan.",
+      "left": "Poistuit kohteesta \"{{name}}\"",
+      "failed": "Poistuminen epäonnistui. Yritä uudelleen."
+    }
   },
   "views": {
     "title": "Älykkäät näkymät",
@@ -2656,6 +2685,10 @@
     "perSeatNote": "({{seats}} paikkaa, sinä mukaan lukien)",
     "membersNeedTeam": "Pro on yhdelle henkilölle. Tiimi-tilauksella voit lisätä jäseniä, 3 paikasta alkaen.",
     "seatsFull": "Kaikki tilauksesi {{seats}} paikkaa ovat käytössä. Vaihda isompaan Tiimi-tilaukseen lisätäksesi ihmisiä.",
+    "seatsFullTitle": "Kaikki paikat ovat käytössä",
+    "seatsFullContact": "Kaikki tilauksesi {{seats}} paikkaa ovat käytössä. Ota meihin yhteyttä lisätäksesi ihmisiä.",
+    "seatsContactHint": "Lähetä viesti osoitteeseen {{email}}, niin lisäämme paikkoja tilaukseesi.",
+    "contactUs": "Ota yhteyttä",
     "changePlan": "Vaihda tilausta",
     "planChanged": "Tilauksesi on vaihdettu."
   },
@@ -2726,6 +2759,8 @@
     "filterMembers": "Jäsenet",
     "filterContacts": "Yhteyshenkilöt",
     "member": "Jäsen",
+    "owner": "Omistaja",
+    "admin": "Ylläpitäjä",
     "memberNoSignIn": "Jäsen, ei voi vielä kirjautua",
     "giveAccount": "Anna tili",
     "memberAdded": "Jäsen lisätty",
@@ -2774,7 +2809,12 @@
     "removed": "Jäsen poistettu",
     "updated": "Jäsen päivitetty",
     "invitationSent": "Kutsu lähetetty",
-    "failedToRemove": "Jäsenen poistaminen epäonnistui"
+    "failedToRemove": "Jäsenen poistaminen epäonnistui",
+    "openTasksCount": "Henkilölle {{name}} osoitetut avoimet tehtävät: {{count}}",
+    "handTo": "Siirrä tehtävät henkilölle",
+    "handToYou": "{{name}} (sinä)",
+    "leaveUnassigned": "Ei kenellekään, jätä osoittamatta",
+    "handToHint": "Hän saa yhden ilmoituksen tehtävien määrästä. Valmiit tehtävät pysyvät ennallaan."
   },
   "signInLink": {
     "action": "Kirjautumislinkki",
@@ -3425,5 +3465,25 @@
     "adminRequiredTitle": "Ota ensin kaksivaiheinen tunnistautuminen käyttöön",
     "adminRequiredBody": "Tällä tilillä näkee kaikki asiakkaat, joten hallintapaneeli avautuu vasta, kun kaksivaiheinen tunnistautuminen on käytössä.",
     "adminRequiredAction": "Ota käyttöön"
+  },
+  "roadmap": {
+    "title": "Tiekartta",
+    "range": "{{start}} – {{end}}",
+    "noDates": "Ei vielä päivämääriä",
+    "projectDates": "{{range}} (projektin päivämäärät)",
+    "noArea": "Ei aluetta",
+    "toggle": "Näytä tai piilota {{name}}",
+    "previousQuarter": "Edellinen neljännes",
+    "nextQuarter": "Seuraava neljännes",
+    "thisQuarter": "Tämä neljännes",
+    "expandAll": "Laajenna kaikki",
+    "collapseAll": "Tiivistä kaikki",
+    "loadError": "Tiekartan lataaminen epäonnistui.",
+    "empty": "Ei vielä näytettävää. Palkit muodostuvat projektiesi tehtävien aloitus- ja eräpäivistä.",
+    "items": "Alue / Projekti / Tehtävä",
+    "goalsOutside": "Tämän neljänneksen ulkopuolella: {{count}}",
+    "legendGoal": "Tavoitepäivä",
+    "legendArea": "Alueen yhteenveto",
+    "legendProject": "Projektin yhteenveto"
   }
 }

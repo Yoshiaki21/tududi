@@ -89,6 +89,7 @@
     "productivityAssistant": "Assistente alla Produttività",
     "assignedToMe": "Assegnato a me",
     "everyone": "Tutti",
+    "roadmap": "Roadmap",
     "goals": "Obiettivi",
     "habits": "Abitudini",
     "templates": "Modelli",
@@ -1493,7 +1494,16 @@
     "historyDuration_other": "durato {{count}} giorni",
     "reopen": "Riapri",
     "reopened": "\"{{name}}\" è di nuovo in corso",
-    "loadError": "Impossibile caricare i progetti"
+    "loadError": "Impossibile caricare i progetti",
+    "unavailable": {
+      "noAccessTitle": "Non hai accesso a questo progetto",
+      "noAccessHint": "Chiedi al proprietario del progetto di condividerlo con te.",
+      "notFoundTitle": "Questo progetto non esiste o è stato eliminato",
+      "notFoundHint": "Controlla il link oppure cerca il progetto nel tuo elenco.",
+      "failedTitle": "Impossibile caricare i dettagli del progetto.",
+      "failedHint": "Controlla la connessione e ricarica la pagina.",
+      "backToProjects": "Torna ai progetti"
+    }
   },
   "projectItem": {
     "edit": "Modifica",
@@ -1602,7 +1612,22 @@
     "linkedNoteCreate": "Crea nota",
     "linkedNoteCreateFailed": "Impossibile creare la nota.",
     "backgroundImage": "Sfondo",
-    "noBackground": "Nessuno sfondo"
+    "noBackground": "Nessuno sfondo",
+    "overview": {
+      "search": "Cerca nei titoli e nel contenuto...",
+      "allTags": "Tutti i tag",
+      "allProjects": "Tutti i progetti",
+      "noProject": "Nessun progetto",
+      "columnTitle": "Titolo",
+      "columnPreview": "Anteprima",
+      "columnProject": "Progetto",
+      "columnTags": "Tag",
+      "columnUpdated": "Aggiornata",
+      "columnCreated": "Creata",
+      "columns": "Colonne",
+      "showMore": "Mostra altro",
+      "resizeColumn": "Ridimensiona la colonna {{column}}. Alt e una freccia la spostano."
+    }
   },
   "tags": {
     "loading": "Caricamento tag...",
@@ -2082,12 +2107,7 @@
     "mfaResetConfirm": "Disattivare l'autenticazione a due fattori per {{email}}? Fallo solo se sei sicuro che sia davvero quella persona. Verrà disconnessa ovunque e riceverà un'email al riguardo.",
     "mfaResetAction": "Reimposta",
     "mfaResetDone": "L'autenticazione a due fattori è stata reimpostata. Ora può accedere con la sua password.",
-    "mfaResetFailed": "Impossibile reimpostare la 2FA",
-    "sqliteNotice": {
-      "text": "Questa istanza salva i dati in SQLite. tududi 2.0 funziona solo con PostgreSQL, quindi fai un backup prima di aggiornare e importalo nella 2.0.",
-      "backup": "Fai il backup ora",
-      "guide": "Come migrare"
-    }
+    "mfaResetFailed": "Impossibile reimpostare la 2FA"
   },
   "shares": {
     "shareProject": "Condividi progetto",
@@ -2127,7 +2147,16 @@
     "groupAlreadyShared": "già condiviso",
     "groupHint": "Ogni membro riceve un invito, e anche le persone aggiunte al gruppo in seguito vengono invitate.",
     "sharedWithGroups": "Condiviso con gruppi",
-    "groupCounts": "{{accepted}} accettati, {{pending}} in attesa"
+    "groupCounts": "{{accepted}} accettati, {{pending}} in attesa",
+    "leave": {
+      "action": "Abbandona",
+      "projectTitle": "Abbandona progetto",
+      "areaTitle": "Abbandona area",
+      "projectMessage": "Non vedrai più \"{{name}}\" né le sue attività, e le tue attività aperte lì non ti saranno più assegnate. La persona che l'ha condiviso verrà avvisata.",
+      "areaMessage": "Non vedrai più \"{{name}}\" né i progetti condivisi con essa, e le tue attività aperte lì non ti saranno più assegnate. La persona che l'ha condivisa verrà avvisata.",
+      "left": "Hai abbandonato \"{{name}}\"",
+      "failed": "Impossibile abbandonare. Riprova."
+    }
   },
   "views": {
     "title": "Visualizzazioni Intelligenti",
@@ -2659,6 +2688,10 @@
     "perSeatNote": "({{seats}} posti, tu incluso)",
     "membersNeedTeam": "Pro è per una persona. Un piano Team ti permette di aggiungere membri, a partire da 3 posti.",
     "seatsFull": "Tutti i {{seats}} posti del tuo piano sono in uso. Passa a un piano Team più grande per aggiungere altre persone.",
+    "seatsFullTitle": "Tutti i posti sono occupati",
+    "seatsFullContact": "Tutti i {{seats}} posti del tuo piano sono in uso. Contattaci per aggiungere altre persone.",
+    "seatsContactHint": "Scrivi a {{email}} e aggiungeremo posti al tuo piano.",
+    "contactUs": "Contattaci",
     "changePlan": "Cambia piano",
     "planChanged": "Il tuo piano è stato cambiato."
   },
@@ -2729,6 +2762,8 @@
     "filterMembers": "Membri",
     "filterContacts": "Contatti",
     "member": "Membro",
+    "owner": "Proprietario",
+    "admin": "Amministratore",
     "memberNoSignIn": "Membro, non può ancora accedere",
     "giveAccount": "Dai un account",
     "memberAdded": "Membro aggiunto",
@@ -2777,7 +2812,12 @@
     "removed": "Membro rimosso",
     "updated": "Membro aggiornato",
     "invitationSent": "Invito inviato",
-    "failedToRemove": "Impossibile rimuovere il membro"
+    "failedToRemove": "Impossibile rimuovere il membro",
+    "openTasksCount": "Attività aperte assegnate a {{name}}: {{count}}",
+    "handTo": "Passa le sue attività a",
+    "handToYou": "{{name}} (tu)",
+    "leaveUnassigned": "Nessuno, lasciale non assegnate",
+    "handToHint": "Riceverà un solo avviso con il numero di attività. Le attività completate restano come sono."
   },
   "signInLink": {
     "action": "Link di accesso",
@@ -3429,5 +3469,25 @@
     "adminRequiredTitle": "Attiva prima l'autenticazione a due fattori",
     "adminRequiredBody": "Questo account può vedere tutti i clienti, quindi il pannello di amministrazione si apre solo quando l'autenticazione a due fattori è attiva.",
     "adminRequiredAction": "Configurala"
+  },
+  "roadmap": {
+    "title": "Roadmap",
+    "range": "Da {{start}} a {{end}}",
+    "noDates": "Ancora nessuna data",
+    "projectDates": "{{range}} (date del progetto)",
+    "noArea": "Nessuna area",
+    "toggle": "Mostra o nascondi {{name}}",
+    "previousQuarter": "Trimestre precedente",
+    "nextQuarter": "Trimestre successivo",
+    "thisQuarter": "Questo trimestre",
+    "expandAll": "Espandi tutto",
+    "collapseAll": "Comprimi tutto",
+    "loadError": "Impossibile caricare la roadmap.",
+    "empty": "Ancora niente da mostrare. Le barre derivano dalle date di inizio e scadenza delle attività nei tuoi progetti.",
+    "items": "Area / Progetto / Attività",
+    "goalsOutside": "Fuori da questo trimestre: {{count}}",
+    "legendGoal": "Data obiettivo",
+    "legendArea": "Riepilogo area",
+    "legendProject": "Riepilogo progetto"
   }
 }

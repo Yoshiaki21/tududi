@@ -89,6 +89,7 @@
     "productivityAssistant": "Asistente de Productividad",
     "assignedToMe": "Asignado a mí",
     "everyone": "Todos",
+    "roadmap": "Hoja de ruta",
     "goals": "Metas",
     "habits": "Hábitos",
     "templates": "Plantillas",
@@ -1017,7 +1018,16 @@
     "historyDuration_other": "duró {{count}} días",
     "reopen": "Reabrir",
     "reopened": "«{{name}}» vuelve a estar en curso",
-    "loadError": "Error al cargar los proyectos"
+    "loadError": "Error al cargar los proyectos",
+    "unavailable": {
+      "noAccessTitle": "No tienes acceso a este proyecto",
+      "noAccessHint": "Pide al propietario del proyecto que lo comparta contigo.",
+      "notFoundTitle": "Este proyecto no existe o fue eliminado",
+      "notFoundHint": "Revisa el enlace o busca el proyecto en tu lista.",
+      "failedTitle": "No se pudieron cargar los detalles del proyecto.",
+      "failedHint": "Revisa tu conexión y vuelve a cargar la página.",
+      "backToProjects": "Volver a Proyectos"
+    }
   },
   "projectItem": {
     "edit": "Editar",
@@ -1535,7 +1545,22 @@
     "linkedNoteCreate": "Crear nota",
     "linkedNoteCreateFailed": "No se pudo crear la nota.",
     "backgroundImage": "Fondo",
-    "noBackground": "Sin fondo"
+    "noBackground": "Sin fondo",
+    "overview": {
+      "search": "Buscar en títulos y contenido...",
+      "allTags": "Todas las etiquetas",
+      "allProjects": "Todos los proyectos",
+      "noProject": "Sin proyecto",
+      "columnTitle": "Título",
+      "columnPreview": "Vista previa",
+      "columnProject": "Proyecto",
+      "columnTags": "Etiquetas",
+      "columnUpdated": "Actualizada",
+      "columnCreated": "Creada",
+      "columns": "Columnas",
+      "showMore": "Mostrar más",
+      "resizeColumn": "Cambia el ancho de la columna {{column}}. Alt y una flecha la mueven."
+    }
   },
   "tags": {
     "loading": "Cargando etiquetas...",
@@ -2069,12 +2094,7 @@
     "mfaResetConfirm": "¿Desactivar la autenticación de dos factores para {{email}}? Hazlo solo si estás seguro de que es esa persona. Se cerrará su sesión en todas partes y recibirá un correo al respecto.",
     "mfaResetAction": "Restablecer",
     "mfaResetDone": "Se restableció la autenticación de dos factores. Ya puede iniciar sesión con su contraseña.",
-    "mfaResetFailed": "No se pudo restablecer la 2FA",
-    "sqliteNotice": {
-      "text": "Esta instancia guarda sus datos en SQLite. tududi 2.0 solo funciona con PostgreSQL, así que haz una copia de seguridad antes de actualizar e impórtala en 2.0.",
-      "backup": "Hacer copia ahora",
-      "guide": "Cómo migrar"
-    }
+    "mfaResetFailed": "No se pudo restablecer la 2FA"
   },
   "shares": {
     "shareProject": "Compartir proyecto",
@@ -2114,7 +2134,16 @@
     "groupAlreadyShared": "ya compartido",
     "groupHint": "Cada miembro recibe una invitación, y las personas añadidas al grupo más tarde también son invitadas.",
     "sharedWithGroups": "Compartido con grupos",
-    "groupCounts": "{{accepted}} aceptadas, {{pending}} pendientes"
+    "groupCounts": "{{accepted}} aceptadas, {{pending}} pendientes",
+    "leave": {
+      "action": "Salir",
+      "projectTitle": "Salir del proyecto",
+      "areaTitle": "Salir del área",
+      "projectMessage": "Ya no verás \"{{name}}\" ni sus tareas, y tus tareas abiertas allí dejarán de estar asignadas a ti. Se avisará a la persona que lo compartió.",
+      "areaMessage": "Ya no verás \"{{name}}\" ni los proyectos compartidos con ella, y tus tareas abiertas allí dejarán de estar asignadas a ti. Se avisará a la persona que lo compartió.",
+      "left": "Has salido de \"{{name}}\"",
+      "failed": "No se pudo salir. Inténtalo de nuevo."
+    }
   },
   "views": {
     "title": "Vistas Inteligentes",
@@ -2646,6 +2675,10 @@
     "perSeatNote": "({{seats}} plazas, tú incluido)",
     "membersNeedTeam": "Pro es para una persona. Un plan Equipo te permite añadir miembros, desde 3 plazas.",
     "seatsFull": "Las {{seats}} plazas de tu plan están en uso. Cambia a un plan Equipo mayor para añadir más personas.",
+    "seatsFullTitle": "Todas las plazas están ocupadas",
+    "seatsFullContact": "Las {{seats}} plazas de tu plan están en uso. Contáctanos para añadir más personas.",
+    "seatsContactHint": "Escribe a {{email}} y añadiremos plazas a tu plan.",
+    "contactUs": "Contáctanos",
     "changePlan": "Cambiar de plan",
     "planChanged": "Tu plan se ha cambiado."
   },
@@ -2716,6 +2749,8 @@
     "filterMembers": "Miembros",
     "filterContacts": "Contactos",
     "member": "Miembro",
+    "owner": "Propietario",
+    "admin": "Administrador",
     "memberNoSignIn": "Miembro, aún no puede iniciar sesión",
     "giveAccount": "Dar cuenta",
     "memberAdded": "Miembro añadido",
@@ -2764,7 +2799,12 @@
     "removed": "Miembro quitado",
     "updated": "Miembro actualizado",
     "invitationSent": "Invitación enviada",
-    "failedToRemove": "No se pudo quitar el miembro"
+    "failedToRemove": "No se pudo quitar el miembro",
+    "openTasksCount": "Tareas abiertas asignadas a {{name}}: {{count}}",
+    "handTo": "Pasar sus tareas a",
+    "handToYou": "{{name}} (tú)",
+    "leaveUnassigned": "Nadie, dejarlas sin asignar",
+    "handToHint": "Recibirá un único aviso con el número de tareas. Las tareas hechas no cambian."
   },
   "signInLink": {
     "action": "Enlace de acceso",
@@ -3416,5 +3456,25 @@
     "adminRequiredTitle": "Activa primero la autenticación de dos factores",
     "adminRequiredBody": "Esta cuenta puede ver a todos los clientes, así que el panel de administración solo se abre cuando la autenticación de dos factores está activada.",
     "adminRequiredAction": "Configurarla"
+  },
+  "roadmap": {
+    "title": "Hoja de ruta",
+    "range": "{{start}} a {{end}}",
+    "noDates": "Aún sin fechas",
+    "projectDates": "{{range}} (fechas del proyecto)",
+    "noArea": "Sin área",
+    "toggle": "Mostrar u ocultar {{name}}",
+    "previousQuarter": "Trimestre anterior",
+    "nextQuarter": "Trimestre siguiente",
+    "thisQuarter": "Este trimestre",
+    "expandAll": "Expandir todo",
+    "collapseAll": "Contraer todo",
+    "loadError": "No se pudo cargar la hoja de ruta.",
+    "empty": "Aún no hay nada que mostrar. Las barras salen de las fechas de inicio y vencimiento de las tareas de tus proyectos.",
+    "items": "Área / Proyecto / Tarea",
+    "goalsOutside": "Fuera de este trimestre: {{count}}",
+    "legendGoal": "Fecha objetivo",
+    "legendArea": "Resumen del área",
+    "legendProject": "Resumen del proyecto"
   }
 }

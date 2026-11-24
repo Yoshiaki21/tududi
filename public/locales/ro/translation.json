@@ -89,6 +89,7 @@
     "productivityAssistant": "Asistent de Productivitate",
     "assignedToMe": "Atribuit mie",
     "everyone": "Toată lumea",
+    "roadmap": "Foaie de parcurs",
     "goals": "Obiective",
     "habits": "Obiceiuri",
     "templates": "Șabloane",
@@ -1495,7 +1496,16 @@
     "historyDuration_other": "a durat {{count}} de zile",
     "reopen": "Redeschide",
     "reopened": "„{{name}}” este din nou în desfășurare",
-    "loadError": "Nu s-au putut încărca proiectele"
+    "loadError": "Nu s-au putut încărca proiectele",
+    "unavailable": {
+      "noAccessTitle": "Nu ai acces la acest proiect",
+      "noAccessHint": "Roagă-l pe proprietarul proiectului să îl partajeze cu tine.",
+      "notFoundTitle": "Acest proiect nu există sau a fost șters",
+      "notFoundHint": "Verifică linkul sau caută proiectul în lista ta.",
+      "failedTitle": "Nu s-au putut încărca detaliile proiectului.",
+      "failedHint": "Verifică-ți conexiunea și reîncarcă pagina.",
+      "backToProjects": "Înapoi la proiecte"
+    }
   },
   "projectItem": {
     "edit": "Editează",
@@ -1604,7 +1614,22 @@
     "linkedNoteCreate": "Creează nota",
     "linkedNoteCreateFailed": "Nota nu a putut fi creată.",
     "backgroundImage": "Fundal",
-    "noBackground": "Fără fundal"
+    "noBackground": "Fără fundal",
+    "overview": {
+      "search": "Caută în titluri și conținut...",
+      "allTags": "Toate etichetele",
+      "allProjects": "Toate proiectele",
+      "noProject": "Fără proiect",
+      "columnTitle": "Titlu",
+      "columnPreview": "Previzualizare",
+      "columnProject": "Proiect",
+      "columnTags": "Etichete",
+      "columnUpdated": "Actualizată",
+      "columnCreated": "Creată",
+      "columns": "Coloane",
+      "showMore": "Arată mai multe",
+      "resizeColumn": "Redimensionează coloana {{column}}. Alt și o săgeată o mută."
+    }
   },
   "tags": {
     "loading": "Se încarcă etichetele...",
@@ -2084,12 +2109,7 @@
     "mfaResetConfirm": "Dezactivezi autentificarea în doi pași pentru {{email}}? Fă asta doar când ești sigur că este chiar persoana respectivă. Va fi deconectată peste tot și va primi un e-mail despre asta.",
     "mfaResetAction": "Resetează",
     "mfaResetDone": "Autentificarea în doi pași a fost resetată. Persoana se poate conecta cu parola.",
-    "mfaResetFailed": "2FA nu a putut fi resetată",
-    "sqliteNotice": {
-      "text": "Această instanță își păstrează datele în SQLite. tududi 2.0 rulează doar pe PostgreSQL, așa că fă o copie de rezervă înainte de actualizare și import-o în 2.0.",
-      "backup": "Fă copia acum",
-      "guide": "Cum muți datele"
-    }
+    "mfaResetFailed": "2FA nu a putut fi resetată"
   },
   "shares": {
     "shareProject": "Partajați proiectul",
@@ -2129,7 +2149,16 @@
     "groupAlreadyShared": "deja partajat",
     "groupHint": "Fiecare membru primește o invitație, iar persoanele adăugate ulterior în grup sunt invitate și ele.",
     "sharedWithGroups": "Partajat cu grupuri",
-    "groupCounts": "{{accepted}} acceptate, {{pending}} în așteptare"
+    "groupCounts": "{{accepted}} acceptate, {{pending}} în așteptare",
+    "leave": {
+      "action": "Părăsește",
+      "projectTitle": "Părăsește proiectul",
+      "areaTitle": "Părăsește zona",
+      "projectMessage": "Nu vei mai vedea \"{{name}}\" sau sarcinile sale, iar sarcinile tale deschise de acolo nu îți vor mai fi atribuite. Persoana care l-a partajat va fi anunțată.",
+      "areaMessage": "Nu vei mai vedea \"{{name}}\" sau proiectele partajate cu ea, iar sarcinile tale deschise de acolo nu îți vor mai fi atribuite. Persoana care a partajat-o va fi anunțată.",
+      "left": "Ai părăsit \"{{name}}\"",
+      "failed": "Nu s-a putut părăsi. Încearcă din nou."
+    }
   },
   "views": {
     "title": "Vizualizări inteligente",
@@ -2662,6 +2691,10 @@
     "perSeatNote": "({{seats}} locuri, inclusiv tu)",
     "membersNeedTeam": "Pro este pentru o singură persoană. Un plan Echipă îți permite să adaugi membri, de la 3 locuri în sus.",
     "seatsFull": "Toate cele {{seats}} locuri din planul tău sunt ocupate. Treci la un plan Echipă mai mare ca să adaugi mai multe persoane.",
+    "seatsFullTitle": "Toate locurile sunt ocupate",
+    "seatsFullContact": "Toate cele {{seats}} locuri din planul tău sunt ocupate. Contactează-ne ca să adaugi mai multe persoane.",
+    "seatsContactHint": "Scrie-ne la {{email}} și adăugăm locuri în planul tău.",
+    "contactUs": "Contactează-ne",
     "changePlan": "Schimbă planul",
     "planChanged": "Planul tău a fost schimbat."
   },
@@ -2732,6 +2765,8 @@
     "filterMembers": "Membri",
     "filterContacts": "Contacte",
     "member": "Membru",
+    "owner": "Proprietar",
+    "admin": "Administrator",
     "memberNoSignIn": "Membru, nu se poate autentifica încă",
     "giveAccount": "Dă un cont",
     "memberAdded": "Membru adăugat",
@@ -2780,7 +2815,12 @@
     "removed": "Membru eliminat",
     "updated": "Membru actualizat",
     "invitationSent": "Invitație trimisă",
-    "failedToRemove": "Membrul nu a putut fi eliminat"
+    "failedToRemove": "Membrul nu a putut fi eliminat",
+    "openTasksCount": "Sarcini deschise atribuite lui {{name}}: {{count}}",
+    "handTo": "Predă sarcinile către",
+    "handToYou": "{{name}} (tu)",
+    "leaveUnassigned": "Nimeni, lasă-le neatribuite",
+    "handToHint": "Va primi o singură notificare cu numărul de sarcini. Sarcinile finalizate rămân neschimbate."
   },
   "signInLink": {
     "action": "Link de autentificare",
@@ -3433,5 +3473,25 @@
     "adminRequiredTitle": "Activează mai întâi autentificarea în doi pași",
     "adminRequiredBody": "Acest cont vede toți clienții, așa că panoul de administrare se deschide doar după ce autentificarea în doi pași este activată.",
     "adminRequiredAction": "Configureaz-o"
+  },
+  "roadmap": {
+    "title": "Foaie de parcurs",
+    "range": "{{start}} – {{end}}",
+    "noDates": "Încă fără date",
+    "projectDates": "{{range}} (datele proiectului)",
+    "noArea": "Fără zonă",
+    "toggle": "Afișează sau ascunde {{name}}",
+    "previousQuarter": "Trimestrul anterior",
+    "nextQuarter": "Trimestrul următor",
+    "thisQuarter": "Acest trimestru",
+    "expandAll": "Extinde tot",
+    "collapseAll": "Restrânge tot",
+    "loadError": "Foaia de parcurs nu a putut fi încărcată.",
+    "empty": "Încă nu este nimic de afișat. Barele provin din datele de început și scadență ale sarcinilor din proiectele tale.",
+    "items": "Zonă / Proiect / Sarcină",
+    "goalsOutside": "În afara acestui trimestru: {{count}}",
+    "legendGoal": "Data țintă",
+    "legendArea": "Rezumatul zonei",
+    "legendProject": "Rezumatul proiectului"
   }
 }
