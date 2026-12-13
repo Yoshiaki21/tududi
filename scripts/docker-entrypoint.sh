@@ -72,4 +72,4 @@ chmod 700 "$MATRIX_STORE_DIR"
 
 # Drop privileges and execute the original start script
 echo "Starting application as user $TARGET_USER"
-exec gosu "$TARGET_USER" dumb-init -- /app/backend/cmd/start.sh
+exec gosu "$TARGET_USER:$TARGET_GROUP" dumb-init -- /app/backend/cmd/start.sh
