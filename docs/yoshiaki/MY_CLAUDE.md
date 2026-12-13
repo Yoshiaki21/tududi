@@ -13,6 +13,7 @@
 - 人工単価の優先順位: `project.unit_price ?? user.default_unit_price ?? 25000`
 - 8時間 = 1人工
 - Docker ベースイメージ: `node:24-trixie-slim`（Element 版 matrix-bot-sdk が Node >= 24 と glibc を必須とする。本家は `node:22-alpine` のため、本家マージ時は Dockerfile を本家版から作り直し、`apt-get` / `gosu` / `groupadd`・`useradd` に置き換え、CI の Node バージョン行を 24 に保つ）
+- `scripts/docker-entrypoint.sh` の最後は `exec gosu "$TARGET_USER:$TARGET_GROUP" ...`（本家は `su-exec`）。本家のテスト `backend/tests/unit/scripts/docker-entrypoint.test.js` は gosu を見るように書き換えてある
 - Matrix 暗号ストアの場所は `MATRIX_STORE_DIR`（Docker では `/app/matrix-store`、compose で `./matrix-store` をマウント）。未設定なら `backend/db/matrix-store`
 - v2 以降のテストには PostgreSQL が要る: `podman run -d --name tududi-pg-test -e POSTGRES_USER=tududi -e POSTGRES_PASSWORD=tududi -e POSTGRES_DB=tududi_test -p 127.0.0.1:55432:5432 postgres:16-alpine`、テスト用の node コンテナは `--network host -e DATABASE_URL=postgres://tududi:tududi@127.0.0.1:55432/tududi_test` で起動
 - Matrix SDK は `@vector-im/matrix-bot-sdk`（Element 版）。`@matrix-org/matrix-sdk-crypto-nodejs` は SDK と同じ範囲で直接依存にする（SDK の `RustSdkCryptoStoreType` は型だけで実行時 undefined のため、`StoreType` を crypto-nodejs から直接 require している）
@@ -48,13 +49,15 @@
 | 25 | バックアップのエクスポート/インポートに独自データを含める | ✅完了 (2026-11-12) |
 | 26 | Node 24 化 ＋ Element 版 matrix-bot-sdk へ移行 | ✅完了 (2026-11-24) |
 | 27 | Matrix リカバリーキー欄とクロス署名 | ✅完了 (2026-11-24) |
-| 28 | 本家 v2 への移行 | 🔄段階1 本番反映済み・段階2 マージ済み (2026-11-24, `merge-upstream-v2.1.3`)。段階3（新サーバーへ移行）待ち |
+| 28 | 本家 v2 への移行 | 🔄段階1 本番反映済み・段階2 v2.1.7 まで取り込み、`main-yoshiaki` にマージ (2026-12-13)。段階3（新サーバーへ移行）待ち |
 
 ## 本家との同期状況
-- 取り込み済み: **v1.15.1** (`9905c3a6`, 最後の 1.x) が `main-yoshiaki`。**v2.1.3** (`ac631537`) は `merge-upstream-v2.1.3` ブランチ。v2 への移行手順は `tududi_tasks.md` のタスク28
+- 取り込み済み: **v2.1.7** (`4edd209e`) が `main-yoshiaki`（2026-12-13、`merge-upstream-v2.1.7`）。本番はまだ v1.15.1 / SQLite。v2 への移行手順は `tududi_tasks.md` のタスク28
 - 本家のタグはローカルに `upstream/v1.15.1`, `upstream/v2.*` として取り込んである（remote は未登録。`git fetch https://github.com/chrisvel/tududi.git ...` で取得）
 - ローカルには Node が無い。検証は `podman run --rm -v "$PWD":/app:Z -v /dev/null:/app/.npmrc:ro -w /app docker.io/library/node:24-trixie-slim ...` で行う（リポジトリの `.npmrc` に個人用 `prefix` があり、そのままだと npm が止まるため空ファイルで隠す）
-- **本家 v2.0.0 で SQLite 廃止・PostgreSQL 専用** (e77dc529)。`merge-upstream-v2.1.3` で v2.1.3 を取り込み済み（本番はまだ v1.15.1 / SQLite）。移行は JSON バックアップ経由（タスク28 段階3）
+- **本家 v2.0.0 で SQLite 廃止・PostgreSQL 専用** (e77dc529)。移行は JSON バックアップ経由（タスク28 段階3）
+- v2.1.6 以降は起動時に暗号鍵を確かめる（`settings.secret_cipher_canary`）。`TUDUDI_SESSION_SECRET` を変えるとサーバーが起動しない。`TUDUDI_ENCRYPTION_KEY` を後から足すときも、`TUDUDI_SESSION_SECRET` は残す
+- ノート一覧（`/notes`）は v2 の表（`NotesOverview`）に合わせ、すべてのノートを表示する（2026-12-13 決定）。独自の「プロジェクトに属さないノートだけ表示」は廃止。必要なら表の「プロジェクトなし」で絞る（`/notes?project=none`）
 - 添付ファイル（プロジェクト/ノート）は v1.14.0 取り込みで**本家実装に移行済み**。独自実装は削除
 - 本家で作り直された画面（ノート、プロジェクト詳細/モーダル、通知設定）は「本家版＋独自機能を移植」の方針で維持する
 - バックアップ（`backend/services/userDataTransfer.js`）は独自データ（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, 添付 `title`）もエクスポート/インポートする（タスク25、変更箇所は `// yoshiaki21:` コメント）。v2.1.3 版にも同じ変更を入れ済み。本家マージ時は `// yoshiaki21:` の箇所が残っているか必ず確認する

@@ -6,7 +6,7 @@
 ## タスク28: 本家 v2 への移行（SQLite → PostgreSQL）
 
 - **作成日**: 2026-11-24
-- **目標**: 本家 v2.1.3（2026-11-23 時点の最新）に独自機能を載せ、本番を PostgreSQL に移す
+- **目標**: 本家 v2.1.7（2026-12-13 時点の最新。当初は v2.1.3）に独自機能を載せ、本番を PostgreSQL に移す
 - **前提**: 本番は v1.14.0 ＋ 独自変更で、SQLite（`tududi_db`）で動いている
 - **方針（2026-11-24 決定）**: まず今のサーバーを v1.15.1 に上げる。v2 は新しいサーバーを立て、compose 同梱の `postgres:16-alpine` で動かし、データを移す
 
@@ -73,13 +73,33 @@
   - 空の DB で `db-prepare` → スキーマ作成とベースライン記録 180 件
   - 段階1のバックアップを空の v2 DB に取り込み: プロジェクト 15・タスク 108・ノート 25・添付 3（ファイルも実在）・作業時間 54 件 306h・Matrix 設定 7 項目・通知設定の matrix がすべて一致。リカバリーキーは本番の `TUDUDI_SESSION_SECRET` でないと復号できない（想定どおり）
   - 試験イメージ: Node 24.22.3 で起動、`/api/health` 200、バージョン `v2.1.3`、Matrix のモジュール読み込み OK、暗号ストアが `/app/matrix-store/<userId>` に作られる
-- 未決: v2 の新しいノート一覧（表、`NotesOverview.tsx`）は独自の「プロジェクトに属さないノートだけ表示」を通らない
+- ~~未決~~（2026-12-13 解決）: v2 の新しいノート一覧（表、`NotesOverview.tsx`）は独自の「プロジェクトに属さないノートだけ表示」を通らない
+
+### 段階2b: v2.1.7 を取り込む
+
+v2.1.4〜2.1.7 に、移行に関わる修正が入ったため、移行の前に取り込む（2026-12-13 決定）。
+- #2114: バックアップのインポートで、コメント・関連・フィードの日付を保つ
+- #2141: `TUDUDI_ENCRYPTION_KEY` と起動時の鍵チェック。`TUDUDI_SESSION_SECRET` が旧サーバーと違うと起動しない
+- #2139: entrypoint で PGID を使う。独自版は `gosu "$TARGET_USER:$TARGET_GROUP"` にした
+
+**進捗 (2026-12-13)**
+- `merge-upstream-v2.1.7`（`merge-upstream-v2.1.3` から作成）に v2.1.7（`4edd209e`）をマージし、`main-yoshiaki` に直接マージ
+  - コンフリクトは2件。`userDataTransfer.js` は本家の `settingsObject(bu.keyboard_shortcuts)` と独自項目の両方を残した。`docker-entrypoint.sh` は gosu のまま `user:group` を渡す形にした
+  - 本家の新しいテスト `tests/unit/scripts/docker-entrypoint.test.js` は、gosu の行を見るように書き換えた
+  - `package-lock.json` は自動マージのまま `npm ci` が通った（node-cron 4.6.0、Matrix の依存2つあり）
+- ノート一覧は v2 に合わせる（決定）。`Notes.tsx` の独自フィルタを消し、本家と同じにした。プロジェクトに属さないノートだけ見るときは、表の「プロジェクトなし」で絞る
+- 検証（Node 24 ＋ PostgreSQL 16）
+  - lint エラー 0、tsc OK、backend 328 スイート 4565 件すべて通過、frontend は既知の 3 件のみ失敗
+  - 試験イメージ `localhost/tududi:2.1.7-test`: Node 24.24.0 で起動、`/api/health` 200、バージョン `v2.1.7`、node が PUID:PGID（1001:1002）で動く、`/app/matrix-store` は app の所有で 700
+  - 段階1のバックアップを空の DB にインポート: プロジェクト 15・タスク 108・ノート 25・添付 3（ファイルも実在）・作業時間 54 件 306h・既定の人工単価 25000・Matrix 設定 7 項目・通知設定の matrix がすべて一致
+  - API からインポートするときは、先に `GET /api/csrf-token` で取ったトークンを `x-csrf-token` ヘッダーで送る（無いと止まる）
 
 ### 段階3: 新しいサーバーに v2 を立てて移す
 
-1. 新しいサーバーに v2 の独自イメージと compose（`db` サービス付き）を置き、`.env` を用意する
+1. 新しいサーバーに v2 の独自イメージ（`build.sh` のタグを `2.1.7` にして作る）と compose（`db` サービス付き）を置き、`.env` を用意する
    - `DB_PASSWORD` を新しく決める
    - `TUDUDI_SESSION_SECRET` は旧サーバーと同じにする（リカバリーキー・カレンダーフィード・Webhook の復号に必要）
+   - `TUDUDI_ENCRYPTION_KEY` は設定しない。後から足すときも `TUDUDI_SESSION_SECRET` は消さない（v2.1.6 以降は鍵が合わないと起動しない）
    - `TUDUDI_USER_EMAIL` は旧サーバーの管理者と同じにする（エクスポートした管理者のデータが、この管理者に割り当てられる）
    - SQLite のボリュームは置かない
 2. 新しいサーバーで起動し、`Server running on port 3002` が出るまで待つ。この時点では Matrix を設定しない
