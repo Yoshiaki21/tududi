@@ -100,27 +100,35 @@ v2.1.4〜2.1.7 に、移行に関わる修正が入ったため、移行の前�
   - 段階1のバックアップを空の DB にインポート: プロジェクト 15・タスク 108・ノート 25・添付 3（ファイルも実在）・作業時間 54 件 306h・既定の人工単価 25000・Matrix 設定 7 項目・通知設定の matrix がすべて一致
   - API からインポートするときは、先に `GET /api/csrf-token` で取ったトークンを `x-csrf-token` ヘッダーで送る（無いと止まる）
 
-### 段階3: 新しいサーバーに v2 を立てて移す
+### 段階3: 新しいサーバーに v2.1.7 を立てて移す
 
-1. 新しいサーバーに v2 の独自イメージ（`build.sh` で作る。タグは 2.1.7 に更新済み）と compose（`db` サービス付き）を置き、`.env` を用意する（compose は `docker-compose.v2-server.yml`、`.env` は `env.v2-server.example` をもとに作る。ZFS のデータセット構成は compose の冒頭に書いてある）
-   - `DB_PASSWORD` を新しく決める
-   - `TUDUDI_SESSION_SECRET` は旧サーバーと同じにする（リカバリーキー・カレンダーフィード・Webhook の復号に必要）
-   - `TUDUDI_ENCRYPTION_KEY` は設定しない。後から足すときも `TUDUDI_SESSION_SECRET` は消さない（v2.1.6 以降は鍵が合わないと起動しない）
-   - `TUDUDI_USER_EMAIL` は旧サーバーの管理者と同じにする（エクスポートした管理者のデータが、この管理者に割り当てられる）
-   - SQLite のボリュームは置かない
-2. 新しいサーバーで起動し、`Server running on port 3002` が出るまで待つ。この時点では Matrix を設定しない
+1. 新しいサーバーを準備する
+   - ZFS のデータセットを作る（構成は `docker-compose.v2-server.yml` の冒頭）
+     - `tank/tududi`（`/srv/tududi`）: `compression=lz4 atime=off xattr=sa`
+     - `pgdata`: `recordsize=16K`、`uploads`: `recordsize=1M`、`backups`: `recordsize=1M compression=zstd`、`matrix-store`: 既定のまま
+   - `docker-compose.v2-server.yml` を `/srv/tududi/docker-compose.yml` として置く（イメージは `build.sh` で作った `registry.gskraft.com/tududi:2.1.7`）
+   - `env.v2-server.example` をもとに `/srv/tududi/.env` を作る
+     - `TUDUDI_SESSION_SECRET` は**旧サーバーと同じ値**（違うと v2.1.6 以降は起動しない。リカバリーキー・カレンダーフィード・Webhook の復号にも必要）
+     - `TUDUDI_USER_EMAIL` は**旧サーバーの管理者と同じ**（エクスポートした管理者のデータが、この管理者に割り当てられる）
+     - `DB_PASSWORD`、`TUDUDI_USER_PASSWORD` は新しく決める。`PUID` / `PGID` は新サーバーのユーザーに合わせる
+     - `TUDUDI_ENCRYPTION_KEY` は設定しない。後から足すときも `TUDUDI_SESSION_SECRET` は消さない
+2. `docker compose up -d` で起動し、`Server running on port 3002` が出るまで待つ。この時点では Matrix を設定しない
 3. 旧サーバー（v1.15.1）で、管理者アカウントからバックアップをエクスポートする。旧サーバーは止めずに残す
 4. 新しいサーバーに管理者でログインし、`/backup` からインポートする
+   - インポート後、**Matrix の暗号ストアを移すまではコンテナを再起動しない**（ストア無しで Matrix が動くと、新しいデバイス鍵が作られてしまう）
 5. Matrix の暗号ストアを移す
-   - 両方の Matrix ポーリングを止める（旧サーバーは Matrix タブの Stop、新しいサーバーはコンテナ停止）。同じトークンで2台が同時に動くと、デバイス鍵が食い違う
-   - 旧サーバーの `tududi_db/matrix-store/<旧userId>` を、新しいサーバーの `matrix-store/<新userId>` にコピーしてから起動する
-   - 新しい ID は管理画面か DB で確認する
+   - 両方の Matrix を止める（旧サーバーはプロフィール → Matrix タブの Stop、新しいサーバーは `docker compose stop tududi`）。同じトークンで2台が同時に動くと、デバイス鍵が食い違う
+   - 新しいサーバーでの管理者の ID を、管理画面か DB で確認する（新しい DB の最初のユーザーなので、たぶん `1`）
+   - 旧サーバーの `tududi_db/matrix-store/<旧userId>` を、`/srv/tududi/matrix-store/<新userId>` にコピーする（所有者は起動時に entrypoint が直す）
+   - `docker compose start tududi` で起動する
 6. 確認する
-   - Matrix: 保存済みトークンでの Test Connection、テストサマリーの送信、メンションの受信、E2EE の復号、クロス署名の状態
+   - Matrix: 保存済みトークンでの Test Connection、テストサマリーの送信、メンションの受信、E2EE の復号、クロス署名が検証済みであること
    - 工数・金額の表示、添付ファイル、繰り返しタスク
-7. リバースプロキシか DNS で `tududi.gskraft.com` を新しいサーバーに向ける
-8. 作り直すもの: API トークン、二段階認証、SSO の紐付け、CalDAV、プッシュ通知（本家の手順書にある一覧のとおり）
-9. compose の `backup` サービス（pg_dump）を有効にし、最初のバックアップを取る
+   - `./backups/db` に pg_dump のファイルができていること（`backup` サービスは compose で有効にしてあり、起動直後に1回目を取る）
+7. 切り替える
+   - 切り替えの前に `zfs snapshot -r tank/tududi@cutover` を取る
+   - リバースプロキシか DNS で `tududi.gskraft.com` を新しいサーバーに向ける
+8. 作り直す: API トークン、二段階認証、SSO の紐付け、CalDAV、プッシュ通知（本家の手順書にある一覧のとおり）。メール・Telegram・AI を使っていたなら `.env` に戻す
 
 ### 戻すとき
 
