@@ -63,6 +63,8 @@ backend/emails/preview/
 
 # Local .env sample for the v2 server (yoshiaki21)
 /env.v2-server.example
+# Local compose file for the v2 server (yoshiaki21)
+/docker-compose.v2-server.yml
 
 # Matrix E2EE crypto store (yoshiaki21, MATRIX_STORE_DIR)
 /backend/db/matrix-store/
