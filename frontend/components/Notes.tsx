@@ -399,24 +399,18 @@ const Notes: React.FC = () => {
     };
 
     // A Focus narrows the list in memory; the store keeps every note
-    // 独自: ノート一覧にはプロジェクトに属さないノートのみ表示する
-    const sortedNotes = useMemo(() => {
-        const standalone = notes.filter(
-            (note) =>
-                !note.project_id &&
-                !note.project_uid &&
-                !note.project &&
-                !note.Project
-        );
-        return sortNotesByOrder(
-            focus
-                ? standalone.filter((note) =>
-                      noteMatchesFocus(note, focus, projects)
-                  )
-                : standalone,
-            orderBy
-        );
-    }, [notes, orderBy, focus, projects]);
+    const sortedNotes = useMemo(
+        () =>
+            sortNotesByOrder(
+                focus
+                    ? notes.filter((note) =>
+                          noteMatchesFocus(note, focus, projects)
+                      )
+                    : notes,
+                orderBy
+            ),
+        [notes, orderBy, focus, projects]
+    );
 
     const startNewNote = useCallback(() => {
         // Fresh blank note opened straight in the inline editor; nothing is
