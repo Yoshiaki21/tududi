@@ -63,6 +63,8 @@ backend/emails/preview/
 
 # Local image build script (yoshiaki21)
 /build.sh
+# Local .env sample for the v2 server (yoshiaki21)
+/env.v2-server.example
 
 # Matrix E2EE crypto store (yoshiaki21, MATRIX_STORE_DIR)
 /backend/db/matrix-store/
