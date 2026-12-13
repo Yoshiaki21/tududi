@@ -16,6 +16,9 @@
 **/.env
 **/.env.local
 **/.env.development
+# yoshiaki21: 手元の .npmrc（個人用 prefix）を入れない。ビルド中の npm error を防ぐ
+.npmrc
+**/.npmrc
 
 # Git and version control
 .git/
