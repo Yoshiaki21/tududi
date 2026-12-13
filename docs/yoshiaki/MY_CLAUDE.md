@@ -53,7 +53,7 @@
 
 ## 本家との同期状況
 - 取り込み済み: **v2.1.7** (`4edd209e`) が `main-yoshiaki`（2026-12-13、`merge-upstream-v2.1.7`）。本番はまだ v1.15.1 / SQLite。v2 への移行手順は `tududi_tasks.md` のタスク28
-- 本家のバージョンを取り込んだら、`build.sh`（git 管理外のイメージ作成スクリプト）のタグをそのバージョンに書き換える。新サーバー用 `.env` のサンプルは `env.v2-server.example`（git 管理外）。詳しくは `tududi_tasks.md` 冒頭の「常に守ること」
+- 本家のバージョンを取り込んだら、`build.sh`（リポジトリ直下のイメージ作成スクリプト）のタグをそのバージョンに書き換える。新サーバー用 `.env` のサンプルは `env.v2-server.example`（git 管理外）。詳しくは `tududi_tasks.md` 冒頭の「常に守ること」
 - 本家のタグはローカルに `upstream/v1.15.1`, `upstream/v2.*` として取り込んである（remote は未登録。`git fetch https://github.com/chrisvel/tududi.git ...` で取得）
 - ローカルには Node が無い。検証は `podman run --rm -v "$PWD":/app:Z -v /dev/null:/app/.npmrc:ro -w /app docker.io/library/node:24-trixie-slim ...` で行う（リポジトリの `.npmrc` に個人用 `prefix` があり、そのままだと npm が止まるため空ファイルで隠す）
 - **本家 v2.0.0 で SQLite 廃止・PostgreSQL 専用** (e77dc529)。移行は JSON バックアップ経由（タスク28 段階3）

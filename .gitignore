@@ -61,8 +61,6 @@ tmp/
 *.bak
 backend/emails/preview/
 
-# Local image build script (yoshiaki21)
-/build.sh
 # Local .env sample for the v2 server (yoshiaki21)
 /env.v2-server.example
 

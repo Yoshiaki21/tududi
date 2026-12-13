@@ -5,7 +5,7 @@
 
 ## 常に守ること: 本家バージョンを取り込んだとき
 
-- **`build.sh`（リポジトリ直下、git 管理外）はコンテナイメージを作るスクリプト。** 本家の新しいバージョンを取り込んで `main-yoshiaki` に入れたら、`build.sh` の `registry.gskraft.com/tududi:<バージョン>` のタグ（build と push の2か所）を、そのバージョンに書き換える（例: v2.1.7 → `2.1.7`）
+- **`build.sh`（リポジトリ直下）はコンテナイメージを作るスクリプト。** 本家の新しいバージョンを取り込んで `main-yoshiaki` に入れたら、`build.sh` の `registry.gskraft.com/tududi:<バージョン>` のタグ（build と push の2か所）を、そのバージョンに書き換える（例: v2.1.7 → `2.1.7`）
 - 新サーバーの compose の `image:` も同じタグにそろえる
 - **`env.v2-server.example`（リポジトリ直下、git 管理外）** は新サーバー用 `.env` のサンプル。本家の `.env.example` に新しい必須の変数や、移行に関わる変数が増えたら、こちらにも足す
 
