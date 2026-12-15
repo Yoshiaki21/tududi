@@ -25,6 +25,7 @@
   - 独自カラム（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, `matrix_recovery_key`）はすべてモデルにある。なので独自マイグレーションは**実行しなくても**、新しい DB にカラムができる
   - 既存の DB では、`archive` 内で名前順が最後のファイルが適用済みかを確かめている。`yoshiaki21-*` を `archive` に移すと、名前順の最後が独自マイグレーションになる。新規 DB だけを使う今回の手順では問題ない
 - **インポート後は、すべての行の数値 ID が振り直される。** Matrix の暗号ストアは `matrix-store/<userId>` という数値 ID のフォルダなので、新しい ID に合わせて名前を変える必要がある
+  - （2026-12-15 追記）実際の移行では、ストアをコピーする方法は失敗した。Matrix は新しいデバイス ID と空のストアで始め直す（段階3 手順5）
 - **v2 には `DB_FILE` が無い。** `matrixClient.js` はストアの場所を `DB_FILE` のディレクトリから決めているので、このままだとコンテナ内の `backend/db` に置かれ、再起動で消える
 - **本家の Dockerfile は `node:22-alpine`。** 独自版は Node 24 が必須で、タスク5の判断で glibc（Debian）を使っている
 - **独自変更と本家 v1.14 → v2.1.3 の変更が重なるファイルは 21 個**
@@ -115,14 +116,19 @@ v2.1.4〜2.1.7 に、移行に関わる修正が入ったため、移行の前�
 2. `docker compose up -d` で起動し、`Server running on port 3002` が出るまで待つ。この時点では Matrix を設定しない
 3. 旧サーバー（v1.15.1）で、管理者アカウントからバックアップをエクスポートする。旧サーバーは止めずに残す
 4. 新しいサーバーに管理者でログインし、`/backup` からインポートする
-   - インポート後、**Matrix の暗号ストアを移すまではコンテナを再起動しない**（ストア無しで Matrix が動くと、新しいデバイス鍵が作られてしまう）
-5. Matrix の暗号ストアを移す
-   - 両方の Matrix を止める（旧サーバーはプロフィール → Matrix タブの Stop、新しいサーバーは `docker compose stop tududi`）。同じトークンで2台が同時に動くと、デバイス鍵が食い違う
-   - 新しいサーバーでの管理者の ID を、管理画面か DB で確認する（新しい DB の最初のユーザーなので、たぶん `1`）
-   - 旧サーバーの `tududi_db/matrix-store/<旧userId>` を、`/srv/tududi/matrix-store/<新userId>` にコピーする（所有者は起動時に entrypoint が直す）
-   - `docker compose start tududi` で起動する
+5. Matrix は**新しいデバイス ID と空の暗号ストアで始め直す**（旧サーバーのストアはコピーしない）
+   - 旧サーバーの Matrix を止める（プロフィール → Matrix タブの Stop）
+   - 新しいサーバーの Matrix タブで Stop し、`/srv/tududi/matrix-store/<userId>` があれば別名に退避する
+   - bot で、まだ使っていないデバイス ID を指定してログインし、トークンを取る（MAS でも `m.login.password` で取れる）
+     ```sh
+     curl -s -X POST https://matrix.gskraft.com/_matrix/client/v3/login \
+       -H 'Content-Type: application/json' \
+       -d '{"type":"m.login.password","identifier":{"type":"m.id.user","user":"tududi_bot"},"password":"<botのパスワード>","device_id":"<新しいデバイスID>","initial_device_display_name":"tududi v2"}'
+     ```
+   - Access Token に新しいトークンを入れて **Save** → **Start**（ログに `with device ID: <新しいデバイスID>` が出る）→ **Verify Now**（リカバリーキーで署名し、verified になる）
+   - 使わなくなった古いデバイスは、Element に bot でログインしてセッション一覧からログアウトする（MAS の管理画面でもよい）
 6. 確認する
-   - Matrix: 保存済みトークンでの Test Connection、テストサマリーの送信、メンションの受信、E2EE の復号、クロス署名が検証済みであること
+   - Matrix: 保存済みトークンでの Test Connection、テストサマリーの送信、メンションの受信（Inbox に入る）、E2EE の復号、クロス署名が検証済みであること
    - 工数・金額の表示、添付ファイル、繰り返しタスク
    - `./backups/db` に pg_dump のファイルができていること（`backup` サービスは compose で有効にしてあり、起動直後に1回目を取る）
 7. 切り替える
@@ -130,8 +136,18 @@ v2.1.4〜2.1.7 に、移行に関わる修正が入ったため、移行の前�
    - リバースプロキシか DNS で `tududi.gskraft.com` を新しいサーバーに向ける
 8. 作り直す: API トークン、二段階認証、SSO の紐付け、CalDAV、プッシュ通知（本家の手順書にある一覧のとおり）。メール・Telegram・AI を使っていたなら `.env` に戻す
 
+**進捗 (2026-12-15)**
+- 新しいサーバーで Matrix の受信だけができなかった。送信（テストサマリー）はできた
+- 原因
+  - インポートで移した bot のトークンは、すでに無効だった（`M_UNKNOWN_TOKEN: Token is not active`）。トークンを取り直して保存した
+  - サーバーに登録されたデバイス `TUDUDI_BOT` の鍵と、旧サーバーから移したストアの鍵（`zcS1DxCC/...`）が違った（`/keys/query` で確認）。暗号ストアを移す前に、空のストアで一度起動して鍵が上がったためと見られる。Element はサーバーの鍵に向けて部屋の鍵を送るので、bot は `Can't find the room key` で復号できなかった
+  - 送信は bot が自分で鍵を作るので成功する。クロス署名の「Device is still not trusted after confirming the identity」も同じ食い違いが原因
+- 対処: 新しいデバイス ID `TUDUDI_BOT2` でログインしてトークンを取り直し、ストアを退避して空から起動、Verify Now。受信と verified を確認。手順5をこのやり方に書き換えた
+- 残り: 古いデバイス `TUDUDI_BOT` のログアウト、退避したストア（`matrix-store/1.old-*`）の削除
+
 ### 戻すとき
 
 - 旧サーバーは v1.15.1 のまま残っているので、向き先を戻せば旧環境に戻る
 - 戻すときは、新しいサーバーの Matrix を止めてから、旧サーバーの Matrix を Start する
+  - 旧サーバーが持っている bot のトークンはすでに無効なので、旧サーバーでも手順5と同じく、新しいデバイス ID でトークンを取り直し、空のストアで始めてから Verify Now する
 - 新しいサーバーで追加・変更したデータは旧サーバーには戻らない。切り替えの直後は様子を見る期間を短くする

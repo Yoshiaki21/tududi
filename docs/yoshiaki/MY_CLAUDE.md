@@ -62,7 +62,10 @@
 - 添付ファイル（プロジェクト/ノート）は v1.14.0 取り込みで**本家実装に移行済み**。独自実装は削除
 - 本家で作り直された画面（ノート、プロジェクト詳細/モーダル、通知設定）は「本家版＋独自機能を移植」の方針で維持する
 - バックアップ（`backend/services/userDataTransfer.js`）は独自データ（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, 添付 `title`）もエクスポート/インポートする（タスク25、変更箇所は `// yoshiaki21:` コメント）。v2.1.3 版にも同じ変更を入れ済み。本家マージ時は `// yoshiaki21:` の箇所が残っているか必ず確認する
-- Matrix 暗号ストア（1.x: `db/matrix-store/<userId>`、v2: `MATRIX_STORE_DIR/<userId>`）はバックアップに含まれない。インスタンス移行時は手でコピーすること（ストア無しで同じアクセストークンを使うとデバイス鍵が食い違い E2EE が壊れる）。インポートでユーザーの数値 ID が変わるので、フォルダ名を新しい ID にする
+- Matrix 暗号ストア（1.x: `db/matrix-store/<userId>`、v2: `MATRIX_STORE_DIR/<userId>`）はバックアップに含まれない。**インスタンスを移すときは、ストアをコピーせず、新しいデバイス ID でログインし直して空のストアから始め、リカバリーキーで Verify Now する**（2026-12-15、タスク28 段階3）
+  - ストアをコピーする方法は失敗した。サーバーに登録されたデバイスの鍵とストアの鍵が一度でも食い違うと、送信はできても受信が `Can't find the room key` で復号できない。同じデバイス ID のまま空のストアにしても、すでに鍵があるデバイスには上げ直せない
+  - 食い違いの確かめ方: `POST /_matrix/client/v3/keys/query` で bot のデバイスの `ed25519` を見て、起動ログの `device Ed25519 identity` と比べる
+  - bot のトークンは MAS 管理で、無効になることがある（`Token is not active`）。取り直したら Save してから Start / Test Connection
 
 ## Matrix E2EE クロス署名（未対応の警告について）
 
