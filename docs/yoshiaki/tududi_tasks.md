@@ -144,6 +144,11 @@ v2.1.4〜2.1.7 に、移行に関わる修正が入ったため、移行の前�
   - 送信は bot が自分で鍵を作るので成功する。クロス署名の「Device is still not trusted after confirming the identity」も同じ食い違いが原因
 - 対処: 新しいデバイス ID `TUDUDI_BOT2` でログインしてトークンを取り直し、ストアを退避して空から起動、Verify Now。受信と verified を確認。手順5をこのやり方に書き換えた
 - 残り: 古いデバイス `TUDUDI_BOT` のログアウト、退避したストア（`matrix-store/1.old-*`）の削除
+- ノートの画像1件がリンク切れになった（添付ファイルの一覧には出る）
+  - 原因: 独自実装時代（v1.14.0 より前）に貼った画像は、本文に `/api/uploads/notes/<ファイル>` と書かれている。v1.14.0 の取り込みで保存先が本家の `note-files/` になり、`yoshiaki21-20261111000001-migrate-attachment-dirs.js` がファイルを**コピー**して `notes/` にも残したので、旧サーバーでは表示できていた
+  - v2 のインポートは、添付を正式な保存先（`note-files/`）にだけ書き出し、本文のリンクはファイル名だけを置き換える（`userDataTransfer.js` の `relinkNoteContent`）。互換用の `notes/` はバックアップに入らないので、リンクが `/api/uploads/notes/<新しい名前>` のまま切れた
+  - v2 の仕様変更ではない。バックアップで該当したのはノート1件だけ（プロジェクトの説明・タスクには無し）。添付し直して解決。v2 で貼った画像は `/api/uploads/note-files/...` なので起きない
+  - 今後また古いバックアップを読み込むときは、インポート後に `update notes set content = replace(content, '/api/uploads/notes/', '/api/uploads/note-files/') where content like '%/api/uploads/notes/%';` で直せる（プロジェクトの説明なら `/api/uploads/projects/` → `/api/uploads/project-files/`）
 
 ### 戻すとき
 

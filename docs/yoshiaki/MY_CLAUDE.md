@@ -60,6 +60,7 @@
 - v2.1.6 以降は起動時に暗号鍵を確かめる（`settings.secret_cipher_canary`）。`TUDUDI_SESSION_SECRET` を変えるとサーバーが起動しない。`TUDUDI_ENCRYPTION_KEY` を後から足すときも、`TUDUDI_SESSION_SECRET` は残す
 - ノート一覧（`/notes`）は v2 の表（`NotesOverview`）に合わせ、すべてのノートを表示する（2026-12-13 決定）。独自の「プロジェクトに属さないノートだけ表示」は廃止。必要なら表の「プロジェクトなし」で絞る（`/notes?project=none`）
 - 添付ファイル（プロジェクト/ノート）は v1.14.0 取り込みで**本家実装に移行済み**。独自実装は削除
+  - 独自実装時代に本文へ貼ったリンク（`/api/uploads/notes/...`、`/api/uploads/projects/...`）は、エクスポート/インポートで移すと切れる（インポートは `note-files/`・`project-files/` にしか書かない）。直し方はタスク28 段階3 の進捗 (2026-12-15)
 - 本家で作り直された画面（ノート、プロジェクト詳細/モーダル、通知設定）は「本家版＋独自機能を移植」の方針で維持する
 - バックアップ（`backend/services/userDataTransfer.js`）は独自データ（`work_hours`, `unit_price`, `default_unit_price`, `matrix_*`, 添付 `title`）もエクスポート/インポートする（タスク25、変更箇所は `// yoshiaki21:` コメント）。v2.1.3 版にも同じ変更を入れ済み。本家マージ時は `// yoshiaki21:` の箇所が残っているか必ず確認する
 - Matrix 暗号ストア（1.x: `db/matrix-store/<userId>`、v2: `MATRIX_STORE_DIR/<userId>`）はバックアップに含まれない。**インスタンスを移すときは、ストアをコピーせず、新しいデバイス ID でログインし直して空のストアから始め、リカバリーキーで Verify Now する**（2026-12-15、タスク28 段階3）
